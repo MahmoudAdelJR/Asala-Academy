@@ -12,12 +12,13 @@
           <span>الأكثر موثوقية في مجال التدريب منذ 2014</span>
         </div>
 
-        <h1 class="hero-title">
+        <h1 class="hero-title text-white">
           نبني المستقبل<br><span class="accent">بالعلم والتدريب</span>
         </h1>
 
         <p class="hero-subtitle">
-          أكاديمية الأصالة رائدة في تقديم برامج التدريب المهني واللغة العربية والتطوير المؤسسي، ونحتفي بثقة أكثر من 12,000 متدرب من جميع أنحاء الوطن العربي.
+          أكاديمية الأصالة رائدة في تقديم برامج التدريب المهني واللغة العربية والتطوير المؤسسي، ونحتفي بثقة أكثر من
+          12,000 متدرب من جميع أنحاء الوطن العربي.
         </p>
 
         <div class="d-flex gap-3 flex-wrap">
@@ -59,24 +60,25 @@
     <div class="text-center mb-5">
       <span class="section-eyebrow">خدماتنا</span>
       <h2 class="section-title">برامج تدريبية <span class="accent">شاملة ومتميزة</span></h2>
-      <p class="section-subtitle">نقدم باقة متنوعة من البرامج التدريبية المصممة لتلبية احتياجات الأفراد والمؤسسات على يد نخبة من المدربين المعتمدين</p>
+      <p class="section-subtitle">نقدم باقة متنوعة من البرامج التدريبية المصممة لتلبية احتياجات الأفراد والمؤسسات على يد
+        نخبة من المدربين المعتمدين</p>
     </div>
 
     <div class="row g-4">
       @for (service of services; track service.title) {
-        <div class="col-lg-4 col-md-6">
-          <div class="service-card">
-            <div class="service-icon">
-              <i [class]="service.icon"></i>
-            </div>
-            <h3>{{ service.title }}</h3>
-            <p>{{ service.description }}</p>
-            <a [routerLink]="service.link" class="service-link">
-              <span>اعرف المزيد</span>
-              <i class="fas fa-arrow-left"></i>
-            </a>
+      <div class="col-lg-4 col-md-6">
+        <div class="service-card">
+          <div class="service-icon">
+            <i [class]="service.icon"></i>
           </div>
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.description }}</p>
+          <a [routerLink]="service.link" class="service-link">
+            <span>اعرف المزيد</span>
+            <i class="fas fa-arrow-left"></i>
+          </a>
         </div>
+      </div>
       }
     </div>
   </div>
@@ -92,14 +94,18 @@
           <div class="label">جائزة تكريم محلية ودولية</div>
         </div>
       </div>
-      <div class="col-lg-1 d-none d-lg-block"><div class="stat-divider"></div></div>
+      <div class="col-lg-1 d-none d-lg-block">
+        <div class="stat-divider"></div>
+      </div>
       <div class="col-lg-3 col-md-6">
         <div class="stat-card">
           <span class="num">+<span data-count="12000">0</span></span>
           <div class="label">متدرب ومتدربة</div>
         </div>
       </div>
-      <div class="col-lg-1 d-none d-lg-block"><div class="stat-divider"></div></div>
+      <div class="col-lg-1 d-none d-lg-block">
+        <div class="stat-divider"></div>
+      </div>
       <div class="col-lg-4 col-md-12">
         <div class="row">
           <div class="col-6">
@@ -126,7 +132,8 @@
     <div class="row align-items-center g-5">
       <div class="col-lg-6">
         <div class="about-image">
-          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=80" alt="مبنى الأكاديمية" width="900" height="480" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=80" alt="مبنى الأكاديمية"
+            width="900" height="480" loading="lazy">
           <div class="about-badge">
             <span class="big">+<span data-count="10">0</span></span>
             سنوات من التميّز
@@ -137,7 +144,8 @@
         <span class="section-eyebrow">من نحن</span>
         <h2 class="section-title">وجهتك الأولى <span class="accent">للتدريب والتطوير</span></h2>
         <p class="text-muted mb-4" style="line-height: 1.8;">
-          تأسست أكاديمية الأصالة عام 2014 لتكون منصة رائدة في تقديم برامج التدريب المهني وتعليم اللغة العربية. نمتلك مبنى حديثاً مجهزاً بأحدث التقنيات والمرافق التدريبية، وفريقاً من نخبة المدربين المعتمدين.
+          تأسست أكاديمية الأصالة عام 2014 لتكون منصة رائدة في تقديم برامج التدريب المهني وتعليم اللغة العربية. نمتلك
+          مبنى حديثاً مجهزاً بأحدث التقنيات والمرافق التدريبية، وفريقاً من نخبة المدربين المعتمدين.
         </p>
 
         <div class="feature-item">
@@ -182,11 +190,11 @@
     </div>
     <div class="row g-3">
       @for (partner of partners; track partner.name) {
-        <div class="col-lg-2 col-md-4 col-6">
-          <div class="partner-card">
-            <span class="partner-name">{{ partner.name }}</span>
-          </div>
+      <div class="col-lg-2 col-md-4 col-6">
+        <div class="partner-card">
+          <span class="partner-name">{{ partner.name }}</span>
         </div>
+      </div>
       }
     </div>
   </div>
@@ -200,7 +208,8 @@
         <span class="section-eyebrow" style="color: var(--color-accent-light);">شاهد القصة</span>
         <h2 class="section-title text-white">رحلة <span class="accent">نجاح</span> تستحق المشاهدة</h2>
         <p class="text-white-85 mb-4" style="line-height: 1.8;">
-          تعرف على قصة الأكاديمية ورحلتها نحو التميّز، واستمع لآراء المتدربين والشركاء حول تجربتهم معنا في هذا الفيديو التعريفي.
+          تعرف على قصة الأكاديمية ورحلتها نحو التميّز، واستمع لآراء المتدربين والشركاء حول تجربتهم معنا في هذا الفيديو
+          التعريفي.
         </p>
         <div class="d-flex gap-4 mt-4">
           <div>
@@ -221,7 +230,8 @@
       </div>
       <div class="col-lg-7">
         <div class="video-wrapper" (click)="openVideoModal()">
-          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&q=80" alt="فيديو تعريفي" width="1200" height="380" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&q=80" alt="فيديو تعريفي"
+            width="1200" height="380" loading="lazy">
           <button class="play-btn" type="button" aria-label="تشغيل الفيديو"><i class="fas fa-play"></i></button>
         </div>
       </div>
@@ -248,7 +258,8 @@
               </div>
               <div class="col-md-6">
                 <label class="form-label" for="homeContactEmail">البريد الإلكتروني</label>
-                <input id="homeContactEmail" type="email" class="form-control-custom" placeholder="example@email.com" required>
+                <input id="homeContactEmail" type="email" class="form-control-custom" placeholder="example@email.com"
+                  required>
               </div>
               <div class="col-md-6">
                 <label class="form-label" for="homeContactPhone">رقم الجوال</label>
@@ -267,7 +278,8 @@
               </div>
               <div class="col-12">
                 <label class="form-label" for="homeContactMsg">رسالتك</label>
-                <textarea id="homeContactMsg" class="form-control-custom" rows="4" placeholder="اكتب تفاصيل استفسارك هنا..."></textarea>
+                <textarea id="homeContactMsg" class="form-control-custom" rows="4"
+                  placeholder="اكتب تفاصيل استفسارك هنا..."></textarea>
               </div>
               <div class="col-12">
                 <button type="submit" class="btn btn-primary-custom btn-lg w-100 mt-2">
@@ -317,12 +329,12 @@
 
 <!-- Video Modal -->
 @if (isVideoModalOpen()) {
-  <div class="modal-backdrop-custom" (click)="closeVideoModal()">
-    <div class="modal-dialog-custom" (click)="$event.stopPropagation()">
-      <button class="modal-close-btn" (click)="closeVideoModal()" aria-label="إغلاق"><i class="fas fa-times"></i></button>
-      <div class="ratio ratio-16x9">
-        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" title="فيديو تعريفي" allowfullscreen></iframe>
-      </div>
+<div class="modal-backdrop-custom" (click)="closeVideoModal()">
+  <div class="modal-dialog-custom" (click)="$event.stopPropagation()">
+    <button class="modal-close-btn" (click)="closeVideoModal()" aria-label="إغلاق"><i class="fas fa-times"></i></button>
+    <div class="ratio ratio-16x9">
+      <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" title="فيديو تعريفي" allowfullscreen></iframe>
     </div>
   </div>
+</div>
 }
