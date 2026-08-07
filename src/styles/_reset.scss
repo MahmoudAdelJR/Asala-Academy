@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CSS Reset & Base Normalization
+   CSS Reset & Base Normalization + Layout Shift (CLS) Fixes
    ========================================================================== */
 
 *, *::before, *::after {
@@ -32,11 +32,27 @@ body {
   font-display: swap;
 }
 
-/* Ensure app-root fills layout */
+/* Prevent Cumulative Layout Shift (CLS) during router-outlet rendering */
 app-root {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+}
+
+app-header {
+  display: block;
+  min-height: 80px;
+}
+
+main.main-content {
+  flex: 1 0 auto;
+  min-height: 80vh;
+  display: block;
+}
+
+app-footer {
+  display: block;
+  margin-block-start: auto;
 }
 
 a {
