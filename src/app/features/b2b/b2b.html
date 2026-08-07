@@ -21,7 +21,7 @@
 
       <div class="col-lg-6">
         <div class="hero-visual position-relative rounded-4 overflow-hidden shadow-lg border">
-          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80" alt="التدريب المؤسسي" class="w-100 h-100" style="object-fit: cover; height: 380px;">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80" alt="التدريب المؤسسي" width="800" height="380" loading="eager" class="w-100 h-100" style="object-fit: cover; height: 380px;">
           <div class="experience-badge position-absolute bottom-0 start-0 m-4 p-3 bg-white rounded-3 shadow border text-center">
             <h3 class="fs-4 font-serif text-primary mb-0 fw-bold">+85 شركة</h3>
             <span class="extra-small text-muted">وثقت ببرامجنا المؤسسية</span>
@@ -47,7 +47,7 @@
             <div class="benefit-icon bg-primary-subtle text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px; font-size: 1.5rem;">
               <i [class]="b.icon"></i>
             </div>
-            <h4 class="fs-5 fw-bold mb-2 text-primary-dark">{{ b.title }}</h4>
+            <h3 class="fs-5 fw-bold mb-2 text-primary-dark">{{ b.title }}</h3>
             <p class="text-muted small leading-relaxed mb-0">{{ b.desc }}</p>
           </div>
         </div>
@@ -107,40 +107,40 @@
       <form [formGroup]="b2bForm" (ngSubmit)="onSubmit()" novalidate>
         <div class="row g-3">
           <div class="col-md-6">
-            <label class="form-label fw-bold">اسم المنظمة / الشركة <span class="text-danger">*</span></label>
-            <input type="text" formControlName="companyName" class="form-control-custom" [class.is-invalid]="isFieldInvalid('companyName')" placeholder="اسم الشركة">
+            <label for="b2bCompany" class="form-label fw-bold">اسم المنظمة / الشركة <span class="text-danger">*</span></label>
+            <input id="b2bCompany" type="text" formControlName="companyName" class="form-control-custom" [class.is-invalid]="isFieldInvalid('companyName')" placeholder="اسم الشركة">
             @if (isFieldInvalid('companyName')) {
               <div class="invalid-feedback d-block">يرجى إدخال اسم المنظمة.</div>
             }
           </div>
 
           <div class="col-md-6">
-            <label class="form-label fw-bold">اسم مسؤول التواصل <span class="text-danger">*</span></label>
-            <input type="text" formControlName="contactName" class="form-control-custom" [class.is-invalid]="isFieldInvalid('contactName')" placeholder="اسمك الكامل">
+            <label for="b2bContact" class="form-label fw-bold">اسم مسؤول التواصل <span class="text-danger">*</span></label>
+            <input id="b2bContact" type="text" formControlName="contactName" class="form-control-custom" [class.is-invalid]="isFieldInvalid('contactName')" placeholder="اسمك الكامل">
             @if (isFieldInvalid('contactName')) {
               <div class="invalid-feedback d-block">يرجى إدخال اسم المسؤول.</div>
             }
           </div>
 
           <div class="col-md-6">
-            <label class="form-label fw-bold">البريد الإلكتروني المؤسسي <span class="text-danger">*</span></label>
-            <input type="email" formControlName="email" class="form-control-custom" [class.is-invalid]="isFieldInvalid('email')" placeholder="name@company.com">
+            <label for="b2bEmail" class="form-label fw-bold">البريد الإلكتروني المؤسسي <span class="text-danger">*</span></label>
+            <input id="b2bEmail" type="email" formControlName="email" class="form-control-custom" [class.is-invalid]="isFieldInvalid('email')" placeholder="name@company.com">
             @if (isFieldInvalid('email')) {
               <div class="invalid-feedback d-block">يرجى إدخال بريد إلكتروني صحيح.</div>
             }
           </div>
 
           <div class="col-md-6">
-            <label class="form-label fw-bold">رقم الجوال <span class="text-danger">*</span></label>
-            <input type="tel" formControlName="phone" class="form-control-custom" [class.is-invalid]="isFieldInvalid('phone')" placeholder="05xxxxxxxx">
+            <label for="b2bPhone" class="form-label fw-bold">رقم الجوال <span class="text-danger">*</span></label>
+            <input id="b2bPhone" type="tel" formControlName="phone" class="form-control-custom" [class.is-invalid]="isFieldInvalid('phone')" placeholder="05xxxxxxxx">
             @if (isFieldInvalid('phone')) {
               <div class="invalid-feedback d-block">يرجى إدخال رقم جوال صحيح.</div>
             }
           </div>
 
           <div class="col-12">
-            <label class="form-label fw-bold">عدد الموظفين المستهدفين <span class="text-danger">*</span></label>
-            <select formControlName="employeesCount" class="form-control-custom" [class.is-invalid]="isFieldInvalid('employeesCount')">
+            <label for="b2bEmployees" class="form-label fw-bold">عدد الموظفين المستهدفين <span class="text-danger">*</span></label>
+            <select id="b2bEmployees" formControlName="employeesCount" class="form-control-custom" [class.is-invalid]="isFieldInvalid('employeesCount')" aria-label="عدد الموظفين المستهدفين">
               <option value="">اختر العدد</option>
               <option value="1-20">أقل من 20 موظفاً</option>
               <option value="20-50">20 - 50 موظفاً</option>
@@ -153,8 +153,8 @@
           </div>
 
           <div class="col-12">
-            <label class="form-label fw-bold">تفاصيل الاحتياج التدريبي <span class="text-danger">*</span></label>
-            <textarea formControlName="trainingNeeds" rows="4" class="form-control-custom" [class.is-invalid]="isFieldInvalid('trainingNeeds')" placeholder="اكتب مجالات التدريب المطلوبة والأهداف المراد تحقيقها..."></textarea>
+            <label for="b2bNeeds" class="form-label fw-bold">تفاصيل الاحتياج التدريبي <span class="text-danger">*</span></label>
+            <textarea id="b2bNeeds" formControlName="trainingNeeds" rows="4" class="form-control-custom" [class.is-invalid]="isFieldInvalid('trainingNeeds')" placeholder="اكتب مجالات التدريب المطلوبة والأهداف المراد تحقيقها..."></textarea>
             @if (isFieldInvalid('trainingNeeds')) {
               <div class="invalid-feedback d-block">يرجى كتابة تفاصيل الاحتياج (10 أحرف على الأقل).</div>
             }

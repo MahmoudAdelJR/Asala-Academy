@@ -13,6 +13,12 @@ export interface PartnerItem {
   name: string;
 }
 
+export interface StatItem {
+  icon: string;
+  number: string;
+  label: string;
+}
+
 @Component({
   selector: 'app-home',
   standalone: true,
@@ -63,6 +69,13 @@ export class HomeComponent implements OnInit {
       description: 'برامج تدريبية معتمدة دولياً تمنح المتدربين شهادات موثقة تعترف بها المؤسسات الرسمية',
       link: '/certificate'
     }
+  ];
+
+  readonly stats: StatItem[] = [
+    { icon: 'fas fa-user-graduate', number: '12,000', label: 'متدرب ومتدربة' },
+    { icon: 'fas fa-book-open', number: '50', label: 'برنامج معتمد' },
+    { icon: 'fas fa-award', number: '15', label: 'جائزة تميّز' },
+    { icon: 'fas fa-smile', number: '98%', label: 'نسبة الرضا' }
   ];
 
   readonly partners: PartnerItem[] = [

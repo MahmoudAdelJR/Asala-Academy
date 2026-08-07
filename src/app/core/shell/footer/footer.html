@@ -7,7 +7,7 @@
           <div class="brand-logo">أ</div>
           <div class="brand-text">
             <span class="name text-light">{{ siteConfig.name }}</span>
-            <span class="sub text-muted">ASALA ACADEMY</span>
+            <span class="sub">ASALA ACADEMY</span>
           </div>
         </a>
         <p class="mt-3 footer-about-text">
@@ -37,8 +37,8 @@
         <h5 class="footer-column-title">النشرة البريدية</h5>
         <p class="footer-about-text">اشترك ليصلك كل جديد عن برامجنا ودوراتنا التدريبية</p>
         <form (submit)="onNewsletterSubmit($event)" class="input-group mt-3">
-          <input type="email" class="form-control newsletter-input" placeholder="بريدك الإلكتروني" required>
-          <button class="btn btn-primary-custom btn-newsletter" type="submit">
+          <input type="email" class="form-control newsletter-input" placeholder="بريدك الإلكتروني" aria-label="بريدك الإلكتروني" required>
+          <button class="btn btn-primary-custom btn-newsletter" type="submit" aria-label="اشترك في النشرة البريدية">
             <i class="fas fa-paper-plane"></i>
           </button>
         </form>
