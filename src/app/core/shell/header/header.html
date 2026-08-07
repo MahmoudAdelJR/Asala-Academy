@@ -2,11 +2,13 @@
 <div class="topbar">
   <div class="container">
     <div class="d-flex justify-content-between align-items-center flex-wrap">
-      <div class="d-flex gap-4">
-        <a [href]="'tel:' + siteConfig.contactPhone"><i class="fas fa-phone-alt ms-2"></i> {{ siteConfig.contactPhone }}</a>
-        <a [href]="'mailto:' + siteConfig.contactEmail" class="d-none d-md-inline"><i class="fas fa-envelope ms-2"></i> {{ siteConfig.contactEmail }}</a>
+      <div class="d-flex text-white gap-4">
+        <a [href]="'tel:' + siteConfig.contactPhone"><i class="fas fa-phone-alt ms-2"></i> {{ siteConfig.contactPhone
+          }}</a>
+        <a [href]="'mailto:' + siteConfig.contactEmail" class="d-none d-md-inline"><i class="fas fa-envelope ms-2"></i>
+          {{ siteConfig.contactEmail }}</a>
       </div>
-      <div class="d-flex gap-3">
+      <div class="d-flex text-white gap-3">
         <a href="#" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
         <a href="#" aria-label="لينكدإن"><i class="fab fa-linkedin-in"></i></a>
         <a href="#" aria-label="انستغرام"><i class="fab fa-instagram"></i></a>
@@ -27,24 +29,23 @@
       </div>
     </a>
 
-    <button class="navbar-toggler navbar-toggler-custom" type="button" data-bs-toggle="collapse" data-bs-target="#navContent" aria-controls="navContent" aria-expanded="false" aria-label="تغيير القائمة">
+    <button class="navbar-toggler navbar-toggler-custom" type="button" data-bs-toggle="collapse"
+      data-bs-target="#navContent" aria-controls="navContent" aria-expanded="false" aria-label="تغيير القائمة">
       <i class="fas fa-bars"></i>
     </button>
 
     <div class="collapse navbar-collapse" id="navContent">
       <ul class="navbar-nav mx-auto">
         @for (item of navItems; track item.route) {
-          <li class="nav-item">
-            <a class="nav-link nav-link-custom" 
-               [routerLink]="item.route" 
-               routerLinkActive="active" 
-               [routerLinkActiveOptions]="{ exact: item.route === '/' }">
-              {{ item.label }}
-              @if (item.badge) {
-                <span class="badge bg-danger ms-1 me-1" style="font-size: 0.65rem;">{{ item.badge }}</span>
-              }
-            </a>
-          </li>
+        <li class="nav-item">
+          <a class="nav-link nav-link-custom" [routerLink]="item.route" routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: item.route === '/' }">
+            {{ item.label }}
+            @if (item.badge) {
+            <span class="badge bg-danger ms-1 me-1" style="font-size: 0.65rem;">{{ item.badge }}</span>
+            }
+          </a>
+        </li>
         }
       </ul>
 

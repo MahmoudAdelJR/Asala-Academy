@@ -23,7 +23,7 @@ export class ArticleDetailComponent implements OnInit {
   // Router param input binding
   readonly id = input<string>();
 
-  readonly layoutVariant = signal<'standard' | 'wide'>('standard');
+  readonly layoutVariant = signal<'standard' | 'wide'>('wide');
 
   readonly comments = signal<CommentItem[]>([
     {
