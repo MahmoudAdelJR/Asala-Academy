@@ -1,0 +1,145 @@
+<!-- Page Header -->
+<section class="page-header text-center">
+  <div class="container">
+    <span class="section-eyebrow mb-2">ندوات إثرائية مفتوحة</span>
+    <h1>الندوات والفعاليات المجانية</h1>
+    <p class="section-subtitle mx-auto">
+      شارِك في ندوات واجتماعات افتراضية مجانية يُقدمها نخبة من الخبرات الأكاديمية والمهنية لتطوير معارفك بدون أي تكلفة.
+    </p>
+  </div>
+</section>
+
+<!-- Content Section -->
+<section class="section-pad">
+  <div class="container">
+
+    <!-- Featured Banner -->
+    @if (featuredWebinar) {
+      <div class="featured-webinar-card card-hover-effect mb-5 p-0 rounded-4 overflow-hidden bg-white border shadow-sm">
+        <div class="row g-0 align-items-stretch">
+          <div class="col-lg-7">
+            <div class="fw-img-wrap position-relative h-100 min-height-320">
+              <img [src]="featuredWebinar.image" [alt]="featuredWebinar.title" class="w-100 h-100" style="object-fit: cover;">
+              <span class="badge bg-danger position-absolute top-0 start-0 m-3 px-3 py-2 rounded-pill">
+                <i class="fas fa-circle ms-1 fs-6"></i> {{ featuredWebinar.badgeLabel }}
+              </span>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="fw-content p-4 p-md-5 d-flex flex-column justify-content-between h-100">
+              <div>
+                <div class="d-flex align-items-center gap-3 mb-2 text-muted small">
+                  <span><i class="far fa-calendar-alt text-primary ms-1"></i> {{ featuredWebinar.date }}</span>
+                  <span><i class="far fa-clock text-primary ms-1"></i> {{ featuredWebinar.time }}</span>
+                </div>
+
+                <h2 class="fw-title fs-3 fw-bold mb-3 text-primary-dark">{{ featuredWebinar.title }}</h2>
+                <p class="fw-desc text-muted leading-relaxed mb-4">{{ featuredWebinar.description }}</p>
+
+                <div class="d-flex align-items-center gap-3 p-3 bg-light rounded-3 mb-4">
+                  <img [src]="featuredWebinar.speakerAvatar" [alt]="featuredWebinar.speaker" class="rounded-circle" width="48" height="48" style="object-fit: cover;">
+                  <div>
+                    <h5 class="fs-6 fw-bold mb-0 text-primary-dark">{{ featuredWebinar.speaker }}</h5>
+                    <span class="extra-small text-muted">{{ featuredWebinar.speakerTitle }}</span>
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-primary-custom btn-lg w-100" (click)="openRegisterModal(featuredWebinar.title)">
+                <span>احجز مقعدك المجاني <i class="fas fa-ticket-alt ms-2"></i></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- Tab Filter Controls -->
+    <div class="d-flex justify-content-center gap-2 mb-4">
+      <button type="button" class="web-tab-btn" [class.active]="selectedTab() === 'upcoming'" (click)="setTab('upcoming')">الندوات القادمة</button>
+      <button type="button" class="web-tab-btn" [class.active]="selectedTab() === 'recorded'" (click)="setTab('recorded')">أرشيف التسجيلات</button>
+    </div>
+
+    <!-- Webinars Grid -->
+    <div class="row g-4">
+      @for (w of filteredWebinars; track w.id) {
+        <div class="col-lg-6">
+          <div class="webinar-card p-4 rounded-4 bg-white border shadow-sm h-100 d-flex flex-column justify-content-between card-hover-effect">
+            <div>
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="badge bg-light text-primary border"><i class="fas fa-video ms-1"></i> {{ w.badgeLabel }}</span>
+                <span class="extra-small text-muted"><i class="far fa-calendar-alt ms-1"></i> {{ w.date }}</span>
+              </div>
+
+              <h3 class="fs-5 fw-bold mb-2 text-primary-dark">{{ w.title }}</h3>
+              <p class="text-muted small leading-relaxed mb-4">{{ w.description }}</p>
+
+              <div class="d-flex align-items-center gap-3 p-2 bg-light rounded-3 mb-3">
+                <img [src]="w.speakerAvatar" [alt]="w.speaker" class="rounded-circle" width="40" height="40" style="object-fit: cover;">
+                <div>
+                  <h5 class="fs-6 fw-bold mb-0">{{ w.speaker }}</h5>
+                  <span class="extra-small text-muted">{{ w.speakerTitle }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-2 border-top">
+              @if (w.category === 'upcoming') {
+                <button type="button" class="btn btn-outline-primary w-100 rounded-pill" (click)="openRegisterModal(w.title)">
+                  التسجيل المجاني <i class="fas fa-arrow-left ms-1"></i>
+                </button>
+              } @else {
+                <a href="#" class="btn btn-outline-secondary w-100 rounded-pill" (click)="$event.preventDefault()">
+                  مشاهدة التسجيل <i class="fas fa-play-circle ms-1"></i>
+                </a>
+              }
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <div class="col-12 text-center py-5">
+          <i class="fas fa-calendar-times text-muted fs-1 mb-3"></i>
+          <h3>لا توجد ندوات في هذا القسم حالياً</h3>
+          <p class="text-muted">تابعنا للحصول على الفعاليات القادمة.</p>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>
+
+<!-- Registration Modal -->
+@if (isRegisterModalOpen()) {
+  <div class="modal-backdrop-custom" (click)="closeRegisterModal()">
+    <div class="modal-dialog-custom p-4 bg-white rounded-4" (click)="$event.stopPropagation()">
+      <button class="modal-close-btn" (click)="closeRegisterModal()" aria-label="إغلاق"><i class="fas fa-times"></i></button>
+      <h3 class="text-center font-serif mb-2">التسجيل المجاني بالندوة</h3>
+      <p class="text-center text-muted small mb-4">{{ selectedWebinarTitle() }}</p>
+
+      <form (submit)="onRegisterSubmit($event)">
+        <div class="mb-3">
+          <label class="form-label fw-bold">الاسم الكامل</label>
+          <input type="text" class="form-control-custom" placeholder="اكتب اسمك" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-bold">البريد الإلكتروني</label>
+          <input type="email" class="form-control-custom" placeholder="example@email.com" required>
+        </div>
+        <div class="mb-4">
+          <label class="form-label fw-bold">رقم الجوال</label>
+          <input type="tel" class="form-control-custom" placeholder="05xxxxxxxx" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary-custom w-100">تأكيد التسجيل المجاني</button>
+      </form>
+    </div>
+  </div>
+}
+
+<!-- Toast -->
+@if (showRegisterToast()) {
+  <div class="toast-notif show">
+    <i class="fas fa-check-circle text-success fs-4"></i>
+    <span>تم تأكيد تسجيلك بنجاح! سنرسل لك رابط تذكير الحضور عبر البريد والواتساب.</span>
+  </div>
+}

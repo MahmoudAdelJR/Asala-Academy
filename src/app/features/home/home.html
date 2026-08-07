@@ -1,0 +1,315 @@
+<!-- Hero Section -->
+<section class="hero" id="home">
+  <div class="hero-image" id="heroImage"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-corner"></div>
+  <div class="hero-corner-2"></div>
+  <div class="container hero-content">
+    <div class="row">
+      <div class="col-lg-9">
+        <div class="hero-badge mb-3">
+          <i class="fas fa-star"></i>
+          <span>الأكثر موثوقية في مجال التدريب منذ 2014</span>
+        </div>
+        <h1 class="hero-title">نبني المستقبل<br><span class="accent">بالعلم والتدريب</span></h1>
+        <p class="hero-subtitle">
+          أكاديمية الأصالة رائدة في تقديم برامج التدريب المهني واللغة العربية والتطوير المؤسسي، ونحتفي بثقة أكثر من 12,000 متدرب من جميع أنحاء الوطن العربي.
+        </p>
+        <div class="d-flex gap-3 flex-wrap mt-4">
+          <a routerLink="/courses" class="btn btn-primary-custom btn-lg">
+            <span>اكتشف برامجنا <i class="fas fa-arrow-left ms-2"></i></span>
+          </a>
+          <a routerLink="/about" class="btn btn-outline-light-custom">
+            من نحن
+          </a>
+        </div>
+        <div class="hero-stats mt-5">
+          <div class="hero-stat">
+            <div class="num">+15</div>
+            <div class="label">جائزة تكريم</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num">+12,000</div>
+            <div class="label">متدرب ومتدربة</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num">+50</div>
+            <div class="label">برنامج تدريبي</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>اكتشف المزيد</span>
+    <i class="fas fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section class="pattern-bg section-pad" id="services">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-eyebrow">خدماتنا</span>
+      <h2 class="section-title">برامج تدريبية <span class="accent">شاملة ومتميزة</span></h2>
+      <p class="section-subtitle">نقدم باقة متنوعة من البرامج التدريبية المصممة لتلبية احتياجات الأفراد والمؤسسات على يد نخبة من المدربين المعتمدين</p>
+    </div>
+    <div class="row g-4">
+      @for (service of services; track service.title) {
+        <div class="col-lg-4 col-md-6">
+          <div class="service-card card-hover-effect">
+            <div class="service-icon"><i [class]="service.icon"></i></div>
+            <h3>{{ service.title }}</h3>
+            <p>{{ service.description }}</p>
+            <a [routerLink]="service.link" class="service-link">اعرف المزيد <i class="fas fa-arrow-left ms-1"></i></a>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section section-pad" id="stats">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-lg-3 col-6">
+        <div class="stat-box">
+          <div class="stat-icon"><i class="fas fa-user-graduate"></i></div>
+          <div class="stat-number">+12,000</div>
+          <div class="stat-text">خريج وخريجة</div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-6">
+        <div class="stat-box">
+          <div class="stat-icon"><i class="fas fa-certificate"></i></div>
+          <div class="stat-number">+50</div>
+          <div class="stat-text">دورة معتمدة</div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-6">
+        <div class="stat-box">
+          <div class="stat-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+          <div class="stat-number">+35</div>
+          <div class="stat-text">مدرب خبير</div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-6">
+        <div class="stat-box">
+          <div class="stat-icon"><i class="fas fa-building"></i></div>
+          <div class="stat-number">+120</div>
+          <div class="stat-text">شريك مؤسسي</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section class="section-pad" id="about">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="about-img-card">
+          <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&q=80" alt="من نحن">
+          <div class="experience-badge">
+            <div class="amiri fs-2 font-weight-bold">10+</div>
+            <div>سنوات تميّز</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <span class="section-eyebrow">من نحن</span>
+        <h2 class="section-title mb-4">أكاديمية الأصالة.. <span class="accent">شريكك نحو التميّز</span></h2>
+        <p class="text-muted-custom mb-4" style="line-height: 1.8;">
+          تأسست أكاديمية الأصالة بهدف إحداث نقلة نوعية في مجال التدريب والتطوير المهني في العالم العربي. نركز على تقديم محتوى تعليمي تطبيقي يجمع بين المعرفة الأكاديمية والخبرة العملية.
+        </p>
+        <div class="row g-3 mb-4">
+          <div class="col-6">
+            <div class="d-flex align-items-center gap-2">
+              <i class="fas fa-check-circle text-primary"></i>
+              <span>مناهج معتمدة دولياً</span>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="d-flex align-items-center gap-2">
+              <i class="fas fa-check-circle text-primary"></i>
+              <span>مدربون معتمدون</span>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="d-flex align-items-center gap-2">
+              <i class="fas fa-check-circle text-primary"></i>
+              <span>بيئة تعلم تفاعلية</span>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="d-flex align-items-center gap-2">
+              <i class="fas fa-check-circle text-primary"></i>
+              <span>شهادات موثقة</span>
+            </div>
+          </div>
+        </div>
+        <a routerLink="/about" class="btn btn-primary-custom">
+          <span>اقرأ القصة الكاملة <i class="fas fa-arrow-left ms-2"></i></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Partners Section -->
+<section class="pattern-bg section-pad" id="partners">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-eyebrow">شركاؤنا</span>
+      <h2 class="section-title">شركاء <span class="accent">النجاح</span></h2>
+      <p class="section-subtitle">نفخر بشراكتنا مع نخبة من المؤسسات والشركات الرائدة على المستوى المحلي والإقليمي</p>
+    </div>
+    <div class="row g-3">
+      @for (partner of partners; track partner.name) {
+        <div class="col-lg-2 col-md-4 col-6">
+          <div class="partner-card">
+            <span class="partner-name">{{ partner.name }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Video Section -->
+<section class="video-section section-pad">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <span class="section-eyebrow" style="color: var(--color-accent-light);">شاهد القصة</span>
+        <h2 class="section-title text-white">رحلة <span class="accent">نجاح</span> تستحق المشاهدة</h2>
+        <p class="text-white-50 mb-4" style="line-height: 1.8;">
+          تعرف على قصة الأكاديمية ورحلتها نحو التميّز، واستمع لآراء المتدربين والشركاء حول تجربتهم معنا في هذا الفيديو التعريفي.
+        </p>
+        <div class="d-flex gap-4 mt-4">
+          <div>
+            <div class="text-white-50 small">المتدربون</div>
+            <div class="amiri fs-3 text-white">+12,000</div>
+          </div>
+          <div class="vr" style="background: rgba(255,255,255,0.2); width: 1px;"></div>
+          <div>
+            <div class="text-white-50 small">البرامج</div>
+            <div class="amiri fs-3 text-white">+50</div>
+          </div>
+          <div class="vr" style="background: rgba(255,255,255,0.2); width: 1px;"></div>
+          <div>
+            <div class="text-white-50 small">الجوائز</div>
+            <div class="amiri fs-3 text-white">+15</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="video-wrapper" (click)="openVideoModal()">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&q=80" alt="فيديو تعريفي">
+          <button class="play-btn" type="button" aria-label="تشغيل الفيديو"><i class="fas fa-play"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="section-pad" id="contact">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-eyebrow">تواصل معنا</span>
+      <h2 class="section-title">ابدأ رحلتك <span class="accent">معنا اليوم</span></h2>
+      <p class="section-subtitle">فريقنا جاهز للإجابة على جميع استفساراتك ومساعدتك في اختيار البرنامج المناسب لك</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="contact-card">
+          <form (submit)="onContactSubmit($event)">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">الاسم الكامل</label>
+                <input type="text" class="form-control-custom" placeholder="اكتب اسمك" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">البريد الإلكتروني</label>
+                <input type="email" class="form-control-custom" placeholder="example@email.com" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">رقم الجوال</label>
+                <input type="tel" class="form-control-custom" placeholder="05xxxxxxxx" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">البرنامج المهتم به</label>
+                <select class="form-control-custom">
+                  <option>اختر البرنامج</option>
+                  <option>التدريب المهني</option>
+                  <option>اللغة العربية</option>
+                  <option>تدريب الشركات</option>
+                  <option>التطوير المهني</option>
+                  <option>الاستشارات</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label">رسالتك</label>
+                <textarea class="form-control-custom" rows="4" placeholder="اكتب تفاصيل استفسارك هنا..."></textarea>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-primary-custom btn-lg w-100 mt-2">
+                  <span><i class="fas fa-paper-plane ms-2"></i> إرسال الطلب</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="contact-card">
+          <h3 class="amiri mb-4" style="color: var(--color-primary-dark); font-size: 1.6rem;">معلومات التواصل</h3>
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <h5>العنوان</h5>
+              <p>الرياض، حي العليا، طريق الملك فهد<br>المملكة العربية السعودية</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+            <div>
+              <h5>الهاتف</h5>
+              <p>+966 50 000 0000<br>+966 11 000 0000</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <h5>البريد الإلكتروني</h5>
+              <p>info@asala-academy.com<br>training@asala-academy.com</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <h5>ساعات العمل</h5>
+              <p>الأحد - الخميس: 8 ص - 9 م<br>الجمعة - السبت: 10 ص - 6 م</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Video Modal -->
+@if (isVideoModalOpen()) {
+  <div class="modal-backdrop-custom" (click)="closeVideoModal()">
+    <div class="modal-dialog-custom" (click)="$event.stopPropagation()">
+      <button class="modal-close-btn" (click)="closeVideoModal()" aria-label="إغلاق"><i class="fas fa-times"></i></button>
+      <div class="ratio ratio-16x9">
+        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" title="فيديو تعريفي" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+}

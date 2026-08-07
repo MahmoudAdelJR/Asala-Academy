@@ -1,0 +1,115 @@
+<!-- Page Header -->
+<section class="page-header text-center">
+  <div class="container">
+    <span class="section-eyebrow mb-2">مدونة الأصالة</span>
+    <h1>أحدث المقالات والرؤى التعليمية</h1>
+    <p class="section-subtitle mx-auto">
+      اكتشف مقالات متخصصة ونصائح قيمة يقدمها نخبة من الخبراء في مجالات التدريب المهني واللغة العربية والتطوير الإداري.
+    </p>
+
+    <!-- Search Input -->
+    <div class="search-box mx-auto mt-4">
+      <i class="fas fa-search search-icon"></i>
+      <input type="text" 
+             class="form-control search-input" 
+             placeholder="ابحث عن مقال أو موضوع..."
+             [value]="searchQuery()"
+             (input)="searchQuery.set($any($event.target).value)">
+    </div>
+  </div>
+</section>
+
+<!-- Category Filter Pills -->
+<div class="container mt-4">
+  <div class="category-pills">
+    @for (cat of categories; track cat.id) {
+      <button type="button" 
+              class="cat-pill" 
+              [class.active]="selectedCategory() === cat.id"
+              (click)="setCategory(cat.id)">
+        {{ cat.label }}
+      </button>
+    }
+  </div>
+</div>
+
+<section class="section-pad">
+  <div class="container">
+
+    <!-- Featured Article Banner -->
+    @if (selectedCategory() === 'all' && !searchQuery() && featuredArticle) {
+      <div class="featured-banner mb-5 card-hover-effect">
+        <div class="row align-items-center g-0">
+          <div class="col-lg-6">
+            <div class="fb-img-wrap">
+              <img [src]="featuredArticle.image" [alt]="featuredArticle.title">
+              <span class="badge bg-danger fb-badge">مقال مميز</span>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="fb-content">
+              <div class="d-flex align-items-center gap-3 mb-2 text-muted small">
+                <span><i class="far fa-folder ms-1 text-primary"></i> {{ featuredArticle.category }}</span>
+                <span><i class="far fa-calendar-alt ms-1 text-primary"></i> {{ featuredArticle.date }}</span>
+                <span><i class="far fa-clock ms-1 text-primary"></i> {{ featuredArticle.readTime }}</span>
+              </div>
+              <h2 class="fb-title mb-3">
+                <a [routerLink]="['/blog', featuredArticle.id]">{{ featuredArticle.title }}</a>
+              </h2>
+              <p class="fb-excerpt mb-4">{{ featuredArticle.excerpt }}</p>
+              <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                  <img [src]="featuredArticle.authorAvatar" [alt]="featuredArticle.author" class="rounded-circle" width="36" height="36">
+                  <span class="fw-bold small">{{ featuredArticle.author }}</span>
+                </div>
+                <a [routerLink]="['/blog', featuredArticle.id]" class="btn btn-primary-custom btn-sm">
+                  اقرأ المقال الكامل <i class="fas fa-arrow-left ms-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- Articles Grid -->
+    <div class="row g-4">
+      @for (article of filteredArticles; track article.id) {
+        <div class="col-lg-4 col-md-6">
+          <div class="article-card card-hover-effect">
+            <div class="ac-img-wrap">
+              <img [src]="article.image" [alt]="article.title">
+              <span class="ac-category">{{ article.category }}</span>
+            </div>
+            <div class="ac-body">
+              <div class="d-flex align-items-center gap-3 mb-2 text-muted small">
+                <span><i class="far fa-calendar-alt ms-1 text-primary"></i> {{ article.date }}</span>
+                <span><i class="far fa-clock ms-1 text-primary"></i> {{ article.readTime }}</span>
+              </div>
+              <h3 class="ac-title">
+                <a [routerLink]="['/blog', article.id]">{{ article.title }}</a>
+              </h3>
+              <p class="ac-excerpt">{{ article.excerpt }}</p>
+            </div>
+            <div class="ac-footer">
+              <div class="d-flex align-items-center gap-2">
+                <img [src]="article.authorAvatar" [alt]="article.author" class="rounded-circle" width="32" height="32">
+                <span class="small text-muted">{{ article.author }}</span>
+              </div>
+              <a [routerLink]="['/blog', article.id]" class="ac-read-link">
+                اقرأ المزيد <i class="fas fa-arrow-left ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <div class="col-12 text-center py-5">
+          <i class="fas fa-newspaper text-muted fs-1 mb-3"></i>
+          <h3>لم يتم العثور على مقالات</h3>
+          <p class="text-muted">جرب البحث بكلمات أخرى أو اختر تخصصاً آخر.</p>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>

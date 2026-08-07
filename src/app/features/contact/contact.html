@@ -1,0 +1,187 @@
+<!-- Page Header -->
+<section class="page-header text-center">
+  <div class="container">
+    <span class="section-eyebrow mb-2">تواصل معنا</span>
+    <h1>نحن هنا للإجابة على استفساراتك</h1>
+    <p class="section-subtitle mx-auto">
+      سواء كنت تبحث عن دورة معينة، أو ترغب بشراكة مؤسسية، فريقنا جاهز لمساعدتك. راسلنا أو قم بزيارتنا في مقرنا الرئيسي.
+    </p>
+  </div>
+</section>
+
+<!-- Quick Contact Cards -->
+<div class="container">
+  <div class="quick-cards">
+    <a href="tel:+966500000000" class="qc-card">
+      <div class="qc-icon"><i class="fas fa-phone-alt"></i></div>
+      <div class="qc-info">
+        <h4>اتصل بنا</h4>
+        <span>+966 50 000 0000</span>
+      </div>
+    </a>
+    <a href="mailto:info@asala-academy.com" class="qc-card">
+      <div class="qc-icon"><i class="fas fa-envelope"></i></div>
+      <div class="qc-info">
+        <h4>راسلنا</h4>
+        <span>info@asala-academy.com</span>
+      </div>
+    </a>
+    <a href="#map" class="qc-card">
+      <div class="qc-icon"><i class="fas fa-map-marker-alt"></i></div>
+      <div class="qc-info">
+        <h4>زورنا</h4>
+        <span>الرياض، حي العليا</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- Main Contact Layout -->
+<section class="section-pad">
+  <div class="container">
+    <div class="contact-layout">
+
+      <!-- Info Side -->
+      <div class="contact-info-side">
+        <h2 class="info-title">معلومات التواصل</h2>
+        <p class="info-desc">يسعدنا تواصلك معنا عبر أي من القنوات التالية. فريقنا متاح من الأحد إلى الخميس لتقديم كافة الدعم والمعلومات التي تحتاجها.</p>
+
+        <div class="contact-detail">
+          <div class="cd-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="cd-text">
+            <h5>المقر الرئيسي</h5>
+            <p>الرياض، حي العليا<br>طريق الملك فهد، برج الأصالة</p>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="cd-icon"><i class="fas fa-headset"></i></div>
+          <div class="cd-text">
+            <h5>الدعم الفني</h5>
+            <p>support@asala-academy.com<br>+966 11 000 0000</p>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="cd-icon"><i class="fas fa-handshake"></i></div>
+          <div class="cd-text">
+            <h5>الشراكات المؤسسية</h5>
+            <p>b2b@asala-academy.com</p>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="cd-icon"><i class="fas fa-clock"></i></div>
+          <div class="cd-text">
+            <h5>ساعات العمل</h5>
+            <p>الأحد - الخميس: 8:00 ص - 9:00 م<br>الجمعة - السبت: مغلق</p>
+          </div>
+        </div>
+
+        <div class="social-links mt-4">
+          <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Form Side -->
+      <div class="contact-form-side">
+        <h2 class="form-title mb-4">أرسل لنا رسالة</h2>
+
+        <!-- Department Tabs -->
+        <div class="department-tabs mb-4">
+          <button type="button" class="dep-tab" [class.active]="activeDept() === 'general'" (click)="setDepartment('general')">استفسار عام</button>
+          <button type="button" class="dep-tab" [class.active]="activeDept() === 'sales'" (click)="setDepartment('sales')">المبيعات والتسجيل</button>
+          <button type="button" class="dep-tab" [class.active]="activeDept() === 'partnership'" (click)="setDepartment('partnership')">الشراكات</button>
+        </div>
+
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="name">الاسم الكامل <span class="text-danger">*</span></label>
+              <input id="name" type="text" formControlName="name" class="form-control-custom" [class.is-invalid]="isFieldInvalid('name')" placeholder="اكتب اسمك">
+              @if (isFieldInvalid('name')) {
+                <div class="invalid-feedback">يرجى إدخال اسمك الكامل (3 أحرف على الأقل).</div>
+              }
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" for="email">البريد الإلكتروني <span class="text-danger">*</span></label>
+              <input id="email" type="email" formControlName="email" class="form-control-custom" [class.is-invalid]="isFieldInvalid('email')" placeholder="example@email.com">
+              @if (isFieldInvalid('email')) {
+                <div class="invalid-feedback">يرجى إدخال بريد إلكتروني صحيح.</div>
+              }
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" for="phone">رقم الجوال <span class="text-danger">*</span></label>
+              <input id="phone" type="tel" formControlName="phone" class="form-control-custom" [class.is-invalid]="isFieldInvalid('phone')" placeholder="05xxxxxxxx">
+              @if (isFieldInvalid('phone')) {
+                <div class="invalid-feedback">يرجى إدخال رقم جوال صحيح.</div>
+              }
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" for="subject">الموضوع <span class="text-danger">*</span></label>
+              <select id="subject" formControlName="subject" class="form-control-custom" [class.is-invalid]="isFieldInvalid('subject')">
+                <option value="">اختر الموضوع</option>
+                <option value="استفسار عن دورة">استفسار عن دورة</option>
+                <option value="مشكلة في التسجيل">مشكلة في التسجيل</option>
+                <option value="طلب تدريب مؤسسي">طلب تدريب مؤسسي</option>
+                <option value="أخرى">أخرى</option>
+              </select>
+              @if (isFieldInvalid('subject')) {
+                <div class="invalid-feedback">يرجى اختيار الموضوع.</div>
+              }
+            </div>
+
+            <div class="col-12">
+              <label class="form-label" for="message">رسالتك <span class="text-danger">*</span></label>
+              <textarea id="message" formControlName="message" rows="5" class="form-control-custom" [class.is-invalid]="isFieldInvalid('message')" placeholder="اكتب تفاصيل استفسارك هنا..."></textarea>
+              @if (isFieldInvalid('message')) {
+                <div class="invalid-feedback">يرجى كتابة رسالتك (10 أحرف على الأقل).</div>
+              }
+            </div>
+
+            <div class="col-12 mt-4">
+              <button type="submit" class="btn btn-primary-custom btn-lg w-100" [disabled]="isSubmitting()">
+                @if (isSubmitting()) {
+                  <span><i class="fas fa-spinner fa-spin ms-2"></i> جاري الإرسال...</span>
+                } @else {
+                  <span><i class="fas fa-paper-plane ms-2"></i> إرسال الرسالة</span>
+                }
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Map Section -->
+<div class="map-section" id="map">
+  <div class="container">
+    <div class="map-wrapper">
+      <div class="map-overlay-badge">
+        <i class="fas fa-building text-primary fs-4"></i>
+        <div>
+          <h4 class="mb-1">أكاديمية الأصالة</h4>
+          <p class="mb-0 text-muted small">برج الأصالة، طريق الملك فهد، حي العليا، الرياض</p>
+        </div>
+      </div>
+      <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=46.6806%2C24.7106%2C46.7006%2C24.7206&layer=mapnik" title="موقع الأكاديمية" allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+@if (showToast()) {
+  <div class="toast-notif show">
+    <i class="fas fa-check-circle text-success fs-4"></i>
+    <span>تم إرسال رسالتك بنجاح! سنرد عليك قريباً.</span>
+  </div>
+}

@@ -1,0 +1,163 @@
+<!-- Page Header -->
+<section class="page-header text-center">
+  <div class="container">
+    <span class="section-eyebrow mb-2">لوحة التحكم</span>
+    <h1>إعدادات الحساب الشخصي</h1>
+    <p class="section-subtitle mx-auto">
+      إدارة ملفك الشخصي، تغيير كلمة المرور، وتخصيص إشعارات حسابك بكل سهولة.
+    </p>
+  </div>
+</section>
+
+<!-- Content Section -->
+<section class="section-pad">
+  <div class="container">
+    <div class="profile-layout">
+
+      <!-- Navigation Sidebar -->
+      <aside class="profile-sidebar">
+        <div class="p-4 bg-white rounded-4 border shadow-sm sticky-sidebar text-center">
+          
+          <!-- Avatar Upload Box -->
+          <div class="avatar-upload-box position-relative d-inline-block mb-3">
+            <img [src]="avatarUrl()" alt="الصورة الشخصية" class="rounded-circle shadow-sm border border-3 border-primary" width="100" height="100" style="object-fit: cover;">
+            <label for="avatarInput" class="avatar-edit-btn btn btn-sm btn-primary rounded-circle position-absolute bottom-0 start-0 m-1" aria-label="تغيير الصورة">
+              <i class="fas fa-camera fs-6"></i>
+            </label>
+            <input id="avatarInput" type="file" (change)="onAvatarChange($event)" accept="image/*" class="d-none">
+          </div>
+
+          <h3 class="fs-5 fw-bold text-primary-dark mb-1">عبدالله أحمد</h3>
+          <span class="text-muted extra-small d-block mb-4">متدرب نشط</span>
+
+          <!-- Tab Links -->
+          <ul class="profile-tabs-list list-unstyled mb-0 d-flex flex-column gap-2 text-start">
+            <li>
+              <button type="button" class="p-tab-btn" [class.active]="activeTab() === 'personal'" (click)="setTab('personal')">
+                <i class="fas fa-user-circle ms-2"></i> البيانات الشخصية
+              </button>
+            </li>
+            <li>
+              <button type="button" class="p-tab-btn" [class.active]="activeTab() === 'security'" (click)="setTab('security')">
+                <i class="fas fa-lock ms-2"></i> الأمان وكلمة المرور
+              </button>
+            </li>
+            <li>
+              <button type="button" class="p-tab-btn" [class.active]="activeTab() === 'notifications'" (click)="setTab('notifications')">
+                <i class="fas fa-bell ms-2"></i> تفضيلات الإشعارات
+              </button>
+            </li>
+          </ul>
+
+        </div>
+      </aside>
+
+      <!-- Main Form Content -->
+      <main class="profile-main">
+
+        <!-- Personal Info Form -->
+        @if (activeTab() === 'personal') {
+          <div class="p-4 p-md-5 bg-white rounded-4 border shadow-sm">
+            <h2 class="fs-4 fw-bold text-primary-dark mb-4 pb-2 border-bottom">البيانات الشخصية</h2>
+
+            <form [formGroup]="personalForm" (ngSubmit)="onPersonalSubmit()">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">الاسم الكامل <span class="text-danger">*</span></label>
+                  <input type="text" formControlName="fullName" class="form-control-custom" placeholder="اسمك">
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">البريد الإلكتروني <span class="text-danger">*</span></label>
+                  <input type="email" formControlName="email" class="form-control-custom" placeholder="example@email.com">
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">رقم الجوال <span class="text-danger">*</span></label>
+                  <input type="tel" formControlName="phone" class="form-control-custom" placeholder="05xxxxxxxx">
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label fw-bold">نبذة مختصرة</label>
+                  <textarea formControlName="bio" rows="3" class="form-control-custom" placeholder="اكتب نبذة عنك..."></textarea>
+                </div>
+
+                <div class="col-12 mt-4">
+                  <button type="submit" class="btn btn-primary-custom" [disabled]="isSubmitting()">حفظ التغيرات</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        }
+
+        <!-- Security Form -->
+        @if (activeTab() === 'security') {
+          <div class="p-4 p-md-5 bg-white rounded-4 border shadow-sm">
+            <h2 class="fs-4 fw-bold text-primary-dark mb-4 pb-2 border-bottom">الأمان وتغيير كلمة المرور</h2>
+
+            <form [formGroup]="securityForm" (ngSubmit)="onSecuritySubmit()">
+              <div class="row g-3">
+                <div class="col-12">
+                  <label class="form-label fw-bold">كلمة المرور الحالية <span class="text-danger">*</span></label>
+                  <input type="password" formControlName="currentPassword" class="form-control-custom" placeholder="********">
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">كلمة المرور الجديدة <span class="text-danger">*</span></label>
+                  <input type="password" formControlName="newPassword" class="form-control-custom" placeholder="********">
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">تأكيد كلمة المرور <span class="text-danger">*</span></label>
+                  <input type="password" formControlName="confirmPassword" class="form-control-custom" placeholder="********">
+                </div>
+
+                <div class="col-12 mt-4">
+                  <button type="submit" class="btn btn-primary-custom" [disabled]="isSubmitting()">تحديث كلمة المرور</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        }
+
+        <!-- Notifications Form -->
+        @if (activeTab() === 'notifications') {
+          <div class="p-4 p-md-5 bg-white rounded-4 border shadow-sm">
+            <h2 class="fs-4 fw-bold text-primary-dark mb-4 pb-2 border-bottom">تفضيلات الإشعارات</h2>
+
+            <form [formGroup]="notificationsForm" (ngSubmit)="onNotificationsSubmit()">
+              <div class="d-flex flex-column gap-3 mb-4">
+                <div class="form-check form-switch p-3 border rounded-3 bg-light d-flex justify-content-between align-items-center">
+                  <label class="form-check-label fw-bold small text-primary-dark" for="notif1">إشعارات البريد الإلكتروني للندوات والدورات</label>
+                  <input id="notif1" type="checkbox" formControlName="emailNotifs" class="form-check-input ms-0">
+                </div>
+
+                <div class="form-check form-switch p-3 border rounded-3 bg-light d-flex justify-content-between align-items-center">
+                  <label class="form-check-label fw-bold small text-primary-dark" for="notif2">تحديثات واعلانات المحتوى التدريبي</label>
+                  <input id="notif2" type="checkbox" formControlName="courseUpdates" class="form-check-input ms-0">
+                </div>
+
+                <div class="form-check form-switch p-3 border rounded-3 bg-light d-flex justify-content-between align-items-center">
+                  <label class="form-check-label fw-bold small text-primary-dark" for="notif3">العروض الترويجية وخصومات الاشتراكات</label>
+                  <input id="notif3" type="checkbox" formControlName="promotions" class="form-check-input ms-0">
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary-custom" [disabled]="isSubmitting()">حفظ التفضيلات</button>
+            </form>
+          </div>
+        }
+
+      </main>
+
+    </div>
+  </div>
+</section>
+
+<!-- Toast -->
+@if (showToast()) {
+  <div class="toast-notif show">
+    <i class="fas fa-check-circle text-success fs-4"></i>
+    <span>{{ toastMsg() }}</span>
+  </div>
+}

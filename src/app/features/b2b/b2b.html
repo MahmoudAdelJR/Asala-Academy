@@ -1,0 +1,184 @@
+<!-- B2B Corporate Hero -->
+<section class="corporate-hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="hero-eyebrow mb-3">حلول قطاع الأعمال (B2B)</span>
+        <h1 class="hero-title mb-4">استثمر في <span>رأس المال البشري</span> لمؤسستك</h1>
+        <p class="hero-desc text-muted leading-relaxed mb-4">
+          نقدم حلول تدريب مؤسسي متكاملة ومصممة خصيصاً لتلبية تطلعات الشركات والجهات الحكومية في رفع كفاءة فرق العمل وصقل المهارات القيادية والتقنية.
+        </p>
+
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="#requestForm" class="btn btn-primary-custom btn-lg">
+            طلب استشارة مؤسسية <i class="fas fa-arrow-left ms-2"></i>
+          </a>
+          <a href="#benefits" class="btn btn-outline-secondary btn-lg">
+            اكتشف مزايا التدريب
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="hero-visual position-relative rounded-4 overflow-hidden shadow-lg border">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80" alt="التدريب المؤسسي" class="w-100 h-100" style="object-fit: cover; height: 380px;">
+          <div class="experience-badge position-absolute bottom-0 start-0 m-4 p-3 bg-white rounded-3 shadow border text-center">
+            <h3 class="fs-4 font-serif text-primary mb-0 fw-bold">+85 شركة</h3>
+            <span class="extra-small text-muted">وثقت ببرامجنا المؤسسية</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Corporate Benefits Section -->
+<section class="section-pad" id="benefits">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-eyebrow">لماذا الأصالة؟</span>
+      <h2 class="section-title">مزايا حلول التدريب المؤسسي</h2>
+    </div>
+
+    <div class="row g-4">
+      @for (b of benefits; track b.title) {
+        <div class="col-lg-3 col-md-6">
+          <div class="benefit-card p-4 rounded-4 bg-white border shadow-sm h-100 card-hover-effect text-center">
+            <div class="benefit-icon bg-primary-subtle text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px; font-size: 1.5rem;">
+              <i [class]="b.icon"></i>
+            </div>
+            <h4 class="fs-5 fw-bold mb-2 text-primary-dark">{{ b.title }}</h4>
+            <p class="text-muted small leading-relaxed mb-0">{{ b.desc }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Packages Section -->
+<section class="section-pad pattern-bg">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-eyebrow">الباقات المتاحة</span>
+      <h2 class="section-title">باقات تدريب تناسب حجم منظمتك</h2>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      @for (pkg of packages; track pkg.title) {
+        <div class="col-lg-4 col-md-6">
+          <div class="package-card p-4 p-md-5 rounded-4 bg-white border shadow-sm h-100 position-relative d-flex flex-column justify-content-between" [class.popular-card]="pkg.isPopular">
+            @if (pkg.isPopular) {
+              <span class="badge bg-danger position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill">الباقة الأكثر طلباً</span>
+            }
+
+            <div>
+              <h3 class="fs-4 fw-bold mb-1 text-primary-dark">{{ pkg.title }}</h3>
+              <span class="text-muted small d-block mb-4">{{ pkg.target }}</span>
+
+              <ul class="list-unstyled d-flex flex-column gap-3 mb-4 text-muted small">
+                @for (feat of pkg.features; track feat) {
+                  <li class="d-flex align-items-center gap-2">
+                    <i class="fas fa-check-circle text-primary"></i>
+                    <span>{{ feat }}</span>
+                  </li>
+                }
+              </ul>
+            </div>
+
+            <a href="#requestForm" class="btn btn-outline-primary w-100 rounded-pill mt-3">طلب عرض سعر</a>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- B2B Inquiry Form Section -->
+<section class="section-pad" id="requestForm">
+  <div class="container">
+    <div class="b2b-form-box p-4 p-md-5 bg-white rounded-4 border shadow-sm mx-auto" style="max-width: 780px;">
+      <div class="text-center mb-4">
+        <span class="section-eyebrow mb-2">تواصل مع فريق المبيعات</span>
+        <h2 class="fs-3 fw-bold text-primary-dark">اطلب عرض سعر أو استشارة تدريبية</h2>
+        <p class="text-muted small">سيقوم مستشار التدريب المؤسسي بالتواصل معك خلال 24 ساعة لتقديم الخطة المناسبة.</p>
+      </div>
+
+      <form [formGroup]="b2bForm" (ngSubmit)="onSubmit()" novalidate>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label fw-bold">اسم المنظمة / الشركة <span class="text-danger">*</span></label>
+            <input type="text" formControlName="companyName" class="form-control-custom" [class.is-invalid]="isFieldInvalid('companyName')" placeholder="اسم الشركة">
+            @if (isFieldInvalid('companyName')) {
+              <div class="invalid-feedback d-block">يرجى إدخال اسم المنظمة.</div>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-bold">اسم مسؤول التواصل <span class="text-danger">*</span></label>
+            <input type="text" formControlName="contactName" class="form-control-custom" [class.is-invalid]="isFieldInvalid('contactName')" placeholder="اسمك الكامل">
+            @if (isFieldInvalid('contactName')) {
+              <div class="invalid-feedback d-block">يرجى إدخال اسم المسؤول.</div>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-bold">البريد الإلكتروني المؤسسي <span class="text-danger">*</span></label>
+            <input type="email" formControlName="email" class="form-control-custom" [class.is-invalid]="isFieldInvalid('email')" placeholder="name@company.com">
+            @if (isFieldInvalid('email')) {
+              <div class="invalid-feedback d-block">يرجى إدخال بريد إلكتروني صحيح.</div>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-bold">رقم الجوال <span class="text-danger">*</span></label>
+            <input type="tel" formControlName="phone" class="form-control-custom" [class.is-invalid]="isFieldInvalid('phone')" placeholder="05xxxxxxxx">
+            @if (isFieldInvalid('phone')) {
+              <div class="invalid-feedback d-block">يرجى إدخال رقم جوال صحيح.</div>
+            }
+          </div>
+
+          <div class="col-12">
+            <label class="form-label fw-bold">عدد الموظفين المستهدفين <span class="text-danger">*</span></label>
+            <select formControlName="employeesCount" class="form-control-custom" [class.is-invalid]="isFieldInvalid('employeesCount')">
+              <option value="">اختر العدد</option>
+              <option value="1-20">أقل من 20 موظفاً</option>
+              <option value="20-50">20 - 50 موظفاً</option>
+              <option value="50-100">50 - 100 موظفاً</option>
+              <option value="100+">أكثر من 100 موظف</option>
+            </select>
+            @if (isFieldInvalid('employeesCount')) {
+              <div class="invalid-feedback d-block">يرجى تحديد عدد الموظفين.</div>
+            }
+          </div>
+
+          <div class="col-12">
+            <label class="form-label fw-bold">تفاصيل الاحتياج التدريبي <span class="text-danger">*</span></label>
+            <textarea formControlName="trainingNeeds" rows="4" class="form-control-custom" [class.is-invalid]="isFieldInvalid('trainingNeeds')" placeholder="اكتب مجالات التدريب المطلوبة والأهداف المراد تحقيقها..."></textarea>
+            @if (isFieldInvalid('trainingNeeds')) {
+              <div class="invalid-feedback d-block">يرجى كتابة تفاصيل الاحتياج (10 أحرف على الأقل).</div>
+            }
+          </div>
+
+          <div class="col-12 mt-4">
+            <button type="submit" class="btn btn-primary-custom btn-lg w-100" [disabled]="isSubmitting()">
+              @if (isSubmitting()) {
+                <span><i class="fas fa-spinner fa-spin ms-2"></i> جاري إرسال الطلب...</span>
+              } @else {
+                <span>إرسال طلب العرض والاستشارة <i class="fas fa-paper-plane ms-2"></i></span>
+              }
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Toast -->
+@if (showToast()) {
+  <div class="toast-notif show">
+    <i class="fas fa-check-circle text-success fs-4"></i>
+    <span>تم استلام طلب مؤسستك بنجاح! سيتواصل معك مستشار التدريب المؤسسي قريباً.</span>
+  </div>
+}

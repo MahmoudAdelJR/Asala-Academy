@@ -1,0 +1,97 @@
+<!-- Page Header -->
+<section class="page-header text-center">
+  <div class="container">
+    <span class="section-eyebrow mb-2">التوثيق الرقمي</span>
+    <h1>خدمة التحقق من صحة الشهادات</h1>
+    <p class="section-subtitle mx-auto">
+      أدخل كود الشهادة أو المرمز التسلسلي المطبوع على الشهادة للتحقق من الموثوقية وصحة البيانات الرسمية.
+    </p>
+  </div>
+</section>
+
+<!-- Content Section -->
+<section class="section-pad">
+  <div class="container">
+    <div class="verify-box p-4 p-md-5 bg-white rounded-4 border shadow-sm mx-auto" style="max-width: 680px;">
+      
+      <form [formGroup]="verifyForm" (ngSubmit)="onVerifySubmit()" novalidate>
+        <div class="mb-4">
+          <label class="form-label fw-bold" for="certCode">كود الشهادة أو الرقم التسلسلي <span class="text-danger">*</span></label>
+          <div class="input-group-custom">
+            <i class="fas fa-barcode input-icon"></i>
+            <input id="certCode" type="text" formControlName="code" class="form-control-custom" [class.is-invalid]="isCodeInvalid()" placeholder="مثال: ASL-2026-89421">
+          </div>
+          @if (isCodeInvalid()) {
+            <div class="invalid-feedback d-block">يرجى إدخال كود شهادة صحيح (6 أحرف على الأقل).</div>
+          }
+        </div>
+
+        <button type="submit" class="btn btn-primary-custom btn-lg w-100" [disabled]="status() === 'searching'">
+          @if (status() === 'searching') {
+            <span><i class="fas fa-spinner fa-spin ms-2"></i> جاري التحقق من السجلات...</span>
+          } @else {
+            <span>التحقق من الشهادة الآن <i class="fas fa-shield-alt ms-2"></i></span>
+          }
+        </button>
+      </form>
+
+      <!-- Status Result Display -->
+      @if (status() === 'valid') {
+        <div class="result-card mt-5 p-4 bg-light rounded-4 border border-success">
+          <div class="d-flex align-items-center gap-2 text-success fw-bold fs-5 mb-3">
+            <i class="fas fa-check-circle fs-4"></i>
+            <span>الشهادة موثقة ورسمية من أكاديمية الأصالة</span>
+          </div>
+
+          <div class="row g-3 text-start small">
+            <div class="col-sm-6">
+              <span class="text-muted d-block">اسم المتدرب:</span>
+              <strong class="text-primary-dark fs-6">{{ validCertData().studentName }}</strong>
+            </div>
+
+            <div class="col-sm-6">
+              <span class="text-muted d-block">اسم البرنامج التدريبي:</span>
+              <strong class="text-primary-dark fs-6">{{ validCertData().courseTitle }}</strong>
+            </div>
+
+            <div class="col-sm-6">
+              <span class="text-muted d-block">المدرب الخبير:</span>
+              <strong>{{ validCertData().instructorName }}</strong>
+            </div>
+
+            <div class="col-sm-6">
+              <span class="text-muted d-block">تاريخ الإصدار:</span>
+              <strong>{{ validCertData().issueDate }}</strong>
+            </div>
+
+            <div class="col-sm-6">
+              <span class="text-muted d-block">عدد الساعات التدريبية:</span>
+              <strong>{{ validCertData().totalHours }} ساعة معتمدة</strong>
+            </div>
+
+            <div class="col-sm-6">
+              <span class="text-muted d-block">التقدير العام:</span>
+              <strong class="text-success">{{ validCertData().grade }}</strong>
+            </div>
+          </div>
+
+          <div class="text-center mt-4 pt-3 border-top">
+            <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill ms-2" (click)="resetSearch()">
+              فحص شهادة أخرى
+            </button>
+          </div>
+        </div>
+      }
+
+      @if (status() === 'invalid') {
+        <div class="result-card mt-5 p-4 bg-danger-subtle rounded-4 border border-danger-subtle text-center text-danger">
+          <i class="fas fa-exclamation-triangle fs-2 mb-2"></i>
+          <h4 class="fs-5 fw-bold mb-2">عذراً! لم نجد شهادة بهاتين البيانات</h4>
+          <p class="small text-muted mb-3">يرجى التأكد من كتابة الكود بشكل صحيح بدون مسافات إضافية.</p>
+          <button type="button" class="btn btn-outline-danger btn-sm rounded-pill" (click)="resetSearch()">محاولة أخرى</button>
+        </div>
+      }
+
+    </div>
+  </div>
+</section>

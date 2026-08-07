@@ -1,0 +1,140 @@
+<!-- Page Header -->
+<section class="page-header text-center">
+  <div class="container">
+    <span class="section-eyebrow mb-2">مجتمع الأصالة</span>
+    <h1>تفاعل، استفسر، وشارك خبراتك</h1>
+    <p class="section-subtitle mx-auto">
+      ملتقى تجمع فيه المتدربين والخرّيجين والمدربين لتبادل المعرفة والإجابة على الاستفسارات المهنية والأكاديمية.
+    </p>
+  </div>
+</section>
+
+<!-- Main Layout -->
+<section class="section-pad">
+  <div class="container">
+    <div class="community-layout">
+
+      <!-- Sidebar -->
+      <aside class="community-sidebar">
+        <div class="sidebar-card p-4 bg-white rounded-4 border shadow-sm mb-4 sticky-sidebar">
+          <h4 class="sidebar-title fs-6 fw-bold text-primary-dark mb-3 pb-2 border-bottom">قنوات المجتمع</h4>
+          <ul class="category-list list-unstyled mb-0 d-flex flex-column gap-1">
+            @for (cat of categories; track cat.id) {
+              <li>
+                <a href="#" 
+                   class="d-flex justify-content-between align-items-center p-2 rounded-3 text-decoration-none text-muted" 
+                   [class.active]="selectedCategory() === cat.id"
+                   (click)="setCategory(cat.id); $event.preventDefault()">
+                  <span>{{ cat.label }}</span>
+                  <span class="badge bg-light text-dark border extra-small">{{ cat.count }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Main Feed Content -->
+      <main class="community-feed">
+
+        <!-- Create Post Trigger Box -->
+        <div class="create-post-box p-3 bg-white rounded-4 border shadow-sm mb-4 d-flex align-items-center gap-3">
+          <div class="avatar-circle bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold fs-5 flex-shrink-0" style="width: 44px; height: 44px;">
+            أ
+          </div>
+          <input type="text" 
+                 class="form-control-custom rounded-pill" 
+                 placeholder="اطرح سؤالاً أو شارك موضوعاً جديداً..."
+                 (click)="openModal()" 
+                 readonly style="cursor: pointer;">
+          <button type="button" class="btn btn-primary-custom flex-shrink-0" (click)="openModal()">
+            <i class="fas fa-plus ms-1"></i> موضوع جديد
+          </button>
+        </div>
+
+        <!-- Forum Topics Feed -->
+        <div class="topics-list d-flex flex-column gap-3">
+          @for (t of filteredTopics; track t.id) {
+            <div class="topic-card p-4 bg-white rounded-4 border shadow-sm card-hover-effect">
+              
+              <!-- Topic Header -->
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="d-flex align-items-center gap-2">
+                  <div class="avatar-circle-sm bg-primary-subtle text-primary rounded-circle d-flex align-items-center justify-content-center fw-bold small" style="width: 34px; height: 34px;">
+                    {{ t.authorAvatarLetter }}
+                  </div>
+                  <div>
+                    <h5 class="fs-6 fw-bold mb-0 text-primary-dark">{{ t.authorName }}</h5>
+                    <span class="extra-small text-muted">{{ t.timeAgo }}</span>
+                  </div>
+                </div>
+                <span class="badge bg-light text-primary border"><i class="far fa-folder ms-1"></i> {{ t.categoryLabel }}</span>
+              </div>
+
+              <!-- Topic Body -->
+              <h3 class="topic-title fs-5 fw-bold mb-2 text-primary-dark">{{ t.title }}</h3>
+              <p class="topic-content text-muted small leading-relaxed mb-4">{{ t.content }}</p>
+
+              <!-- Topic Footer Actions -->
+              <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                <button type="button" 
+                        class="upvote-btn btn btn-sm border rounded-pill d-flex align-items-center gap-2" 
+                        [class.active]="t.hasUpvoted"
+                        (click)="toggleUpvote(t.id)">
+                  <i class="fas fa-arrow-up"></i>
+                  <span>تأييد ({{ t.upvotesCount }})</span>
+                </button>
+
+                <div class="text-muted small">
+                  <i class="far fa-comment ms-1 text-primary"></i> {{ t.commentsCount }} تعليقات
+                </div>
+              </div>
+
+            </div>
+          } @empty {
+            <div class="text-center py-5">
+              <i class="fas fa-comments text-muted fs-1 mb-3"></i>
+              <h3>لا توجد مواضيع في هذه القناة</h3>
+              <p class="text-muted">كن أول من يطرح موضوعاً جديداً!</p>
+            </div>
+          }
+        </div>
+
+      </main>
+
+    </div>
+  </div>
+</section>
+
+<!-- New Topic Modal -->
+@if (isNewTopicModalOpen()) {
+  <div class="modal-backdrop-custom" (click)="closeModal()">
+    <div class="modal-dialog-custom p-4 bg-white rounded-4" (click)="$event.stopPropagation()">
+      <button class="modal-close-btn" (click)="closeModal()" aria-label="إغلاق"><i class="fas fa-times"></i></button>
+      <h3 class="text-center font-serif mb-2">موضوع جديد</h3>
+      <p class="text-center text-muted small mb-4">شارِك سؤالك أو فكرتك مع أعضاء المجتمع</p>
+
+      <form (submit)="onNewTopicSubmit($event, titleInput, contentInput)">
+        <div class="mb-3">
+          <label class="form-label fw-bold">عنوان الموضوع</label>
+          <input #titleInput type="text" class="form-control-custom" placeholder="عنوان يوضح فكرتك باختصار" required>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label fw-bold">تفاصيل الموضوع أو السؤال</label>
+          <textarea #contentInput class="form-control-custom" rows="5" placeholder="اكتب التفاصيل هنا..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary-custom w-100">نشر الموضوع</button>
+      </form>
+    </div>
+  </div>
+}
+
+<!-- Toast -->
+@if (showToast()) {
+  <div class="toast-notif show">
+    <i class="fas fa-check-circle text-success fs-4"></i>
+    <span>تم نشر موضوعك بنجاح في مجتمع الأصالة!</span>
+  </div>
+}

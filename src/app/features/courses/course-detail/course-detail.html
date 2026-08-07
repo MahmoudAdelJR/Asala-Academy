@@ -1,0 +1,250 @@
+<!-- Course Hero -->
+<section class="course-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a routerLink="/">الرئيسية</a></li>
+        <li class="breadcrumb-item"><a routerLink="/courses">الدورات</a></li>
+        <li class="breadcrumb-item active" aria-current="page">إدارة المشاريع</li>
+      </ol>
+    </nav>
+
+    <span class="badge bg-accent-custom mb-3">الإدارة والقيادة</span>
+    <h1 class="hero-title mb-3">أساسيات إدارة المشاريع الاحترافية (PMP)</h1>
+    <p class="hero-subtitle mb-4">
+      دورة شاملة لتعلم منهجيات إدارة المشاريع من التخطيط إلى التنفيذ والتسليم، مع التركيز على المعايير العالمية PMI.
+    </p>
+
+    <div class="hero-stats d-flex gap-4 flex-wrap text-white-50 small align-items-center">
+      <div class="d-flex align-items-center gap-1 text-warning fw-bold fs-6">
+        <i class="fas fa-star"></i> 4.8 <span class="text-white-50 fw-normal small">(124 تقييم)</span>
+      </div>
+      <span>•</span>
+      <span><i class="fas fa-user-graduate ms-1 text-accent"></i> 450 متدرب</span>
+      <span>•</span>
+      <span><i class="fas fa-play-circle ms-1 text-accent"></i> 12 درس</span>
+      <span>•</span>
+      <span><i class="fas fa-clock ms-1 text-accent"></i> 6 ساعات</span>
+      <span>•</span>
+      <span><i class="fas fa-signal ms-1 text-accent"></i> مستوى متوسط</span>
+    </div>
+  </div>
+</section>
+
+<!-- Content Section -->
+<section class="section-pad">
+  <div class="container">
+    <div class="course-layout">
+
+      <!-- Main Content Left -->
+      <main class="course-main">
+        
+        <!-- Navigation Tabs -->
+        <div class="content-nav mb-4 border-bottom pb-2">
+          <button type="button" class="c-tab" [class.active]="activeTab() === 'overview'" (click)="setTab('overview')">نظرة عامة</button>
+          <button type="button" class="c-tab" [class.active]="activeTab() === 'curriculum'" (click)="setTab('curriculum')">المنهج والدروس</button>
+          <button type="button" class="c-tab" [class.active]="activeTab() === 'instructor'" (click)="setTab('instructor')">المدرب</button>
+          <button type="button" class="c-tab" [class.active]="activeTab() === 'reviews'" (click)="setTab('reviews')">التقييمات</button>
+        </div>
+
+        <!-- Overview Section -->
+        @if (activeTab() === 'overview') {
+          <div class="tab-panel mb-5">
+            <h2 class="fs-4 fw-bold text-primary-dark mb-3">نظرة عامة على الدورة</h2>
+            <p class="text-muted leading-relaxed mb-4">
+              تعتبر إدارة المشاريع من أهم المهارات المطلوبة في سوق العمل الحالي. هذه الدورة مصممة لتزويدك بالأدوات والتقنيات اللازمة لإدارة مشاريع ناجحة من البداية إلى النهاية. ستتعلم كيفية تحديد النطاق، وضع الجداول الزمنية، إدارة الميزانيات، والتعامل مع المخاطر بكفاءة.
+            </p>
+
+            <h3 class="fs-5 fw-bold text-primary-dark mb-3">ماذا ستتعلم في هذه الدورة؟</h3>
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <div class="d-flex align-items-start gap-2">
+                  <i class="fas fa-check-circle text-primary mt-1"></i>
+                  <span>فهم دور مدير المشروع والمسؤوليات الأساسية.</span>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="d-flex align-items-start gap-2">
+                  <i class="fas fa-check-circle text-primary mt-1"></i>
+                  <span>إعداد وثيقة المشروع (Project Charter).</span>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="d-flex align-items-start gap-2">
+                  <i class="fas fa-check-circle text-primary mt-1"></i>
+                  <span>إنشاء هيكل تجزئة العمل (WBS) والجداول الزمنية.</span>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="d-flex align-items-start gap-2">
+                  <i class="fas fa-check-circle text-primary mt-1"></i>
+                  <span>إدارة المخاطر وتحديد خطط الاستجابة الطارئة.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- Curriculum Section -->
+        @if (activeTab() === 'curriculum') {
+          <div class="tab-panel mb-5">
+            <h2 class="fs-4 fw-bold text-primary-dark mb-4">منهج الدورة التدريبية</h2>
+
+            <div class="curriculum-accordion d-flex flex-column gap-3">
+              @for (sec of curriculum; track sec.id) {
+                <div class="c-sec-card border rounded-3 overflow-hidden bg-white shadow-sm" [class.active]="isSectionExpanded(sec.id)">
+                  <div class="c-sec-header p-3 bg-light d-flex justify-content-between align-items-center" 
+                       (click)="toggleSection(sec.id)" style="cursor: pointer;">
+                    <div>
+                      <h4 class="fs-6 fw-bold mb-1">{{ sec.title }}</h4>
+                      <span class="text-muted extra-small">{{ sec.duration }}</span>
+                    </div>
+                    <i class="fas fa-chevron-down transition-icon"></i>
+                  </div>
+
+                  @if (isSectionExpanded(sec.id)) {
+                    <div class="c-sec-body p-3 border-top">
+                      @for (lesson of sec.lessons; track lesson.title) {
+                        <div class="lesson-item d-flex justify-content-between align-items-center py-2 border-bottom">
+                          <div class="d-flex align-items-center gap-2">
+                            <i class="far fa-play-circle text-primary"></i>
+                            <span class="small">{{ lesson.title }}</span>
+                            @if (lesson.isPreview) {
+                              <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill extra-small">معاينة مجانية</span>
+                            }
+                          </div>
+                          <span class="text-muted extra-small">{{ lesson.duration }}</span>
+                        </div>
+                      }
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        <!-- Instructor Section -->
+        @if (activeTab() === 'instructor') {
+          <div class="tab-panel mb-5">
+            <h2 class="fs-4 fw-bold text-primary-dark mb-4">مدرب الدورة</h2>
+            <div class="instructor-card p-4 rounded-4 border bg-white shadow-sm d-flex gap-4 align-items-center">
+              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&q=80" alt="د. خالد العمري" class="rounded-circle" width="90" height="90" style="object-fit: cover;">
+              <div>
+                <h3 class="fs-5 fw-bold mb-1">د. خالد العمري</h3>
+                <span class="text-primary fw-bold small d-block mb-2">استشاري إدارة المشاريع ومدرب معتمد PMP®</span>
+                <p class="text-muted small mb-0 leading-relaxed">
+                  خبرة أكثر من 15 سنة في إشراف وتوجيه المشاريع في كبرى الشركات بالمنطقة. درب أكثر من 5,000 متدرب ومتدربة على اجتياز اختبار PMP بنجاح.
+                </p>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- Reviews Section -->
+        @if (activeTab() === 'reviews') {
+          <div class="tab-panel mb-5">
+            <h2 class="fs-4 fw-bold text-primary-dark mb-4">تقييمات المتدربين (124)</h2>
+            <div class="d-flex flex-column gap-3">
+              <div class="p-3 border rounded-3 bg-white shadow-sm">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="fw-bold fs-6">سلطان العتيبي</span>
+                  <div class="text-warning small"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                </div>
+                <p class="text-muted small mb-0">دورة أكثر من رائعة، الشرح مبسط والأمثلة العملية ساعدتني كثيراً في عملي الحالي.</p>
+              </div>
+            </div>
+          </div>
+        }
+
+      </main>
+
+      <!-- Sticky Sidebar Right -->
+      <aside class="course-sidebar">
+        <div class="sidebar-card p-4 bg-white rounded-4 border shadow-sm sticky-sidebar">
+          
+          <!-- Video Preview Container -->
+          <div class="video-preview rounded-3 overflow-hidden position-relative mb-4" (click)="openVideoModal()" style="cursor: pointer;">
+            <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=800&q=80" alt="معاينة الدورة" class="w-100 h-100" style="object-fit: cover; height: 180px;">
+            <div class="play-overlay position-absolute inset-0 d-flex align-items-center justify-content-center bg-dark bg-opacity-40">
+              <div class="play-icon bg-white text-primary rounded-circle d-flex align-items-center justify-content-center fs-4 shadow" style="width: 54px; height: 54px;">
+                <i class="fas fa-play"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Price Box -->
+          <div class="price-box text-center mb-4 pb-3 border-bottom">
+            <div class="d-flex align-items-center justify-content-center gap-2 mb-1">
+              <h3 class="display-6 font-serif text-primary mb-0 fw-bold">490 ر.س</h3>
+              <span class="text-muted text-decoration-line-through fs-6">750 ر.س</span>
+            </div>
+            <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill">خصم 35% لفترة محدودة</span>
+          </div>
+
+          <!-- Enroll Action -->
+          <button type="button" class="btn btn-primary-custom btn-lg w-100 mb-3" (click)="openEnrollModal()">
+            <span>انضم الآن للدورة <i class="fas fa-bolt ms-2"></i></span>
+          </button>
+
+          <!-- Course Features Checklist -->
+          <div class="course-checklist d-flex flex-column gap-2 small text-muted">
+            <div><i class="fas fa-infinity text-primary ms-2"></i> وصول كامل مدى الحياة للمحتوى</div>
+            <div><i class="fas fa-certificate text-primary ms-2"></i> شهادة إتمام معتمدة موثقة</div>
+            <div><i class="fas fa-mobile-alt text-primary ms-2"></i> إمكانية المشاهدة من الجوال والكمبيوتر</div>
+            <div><i class="fas fa-headset text-primary ms-2"></i> دعم فني ومتابعة مباشرة من المدرب</div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- Video Modal -->
+@if (isVideoModalOpen()) {
+  <div class="modal-backdrop-custom" (click)="closeVideoModal()">
+    <div class="modal-dialog-video p-3 bg-dark rounded-4" (click)="$event.stopPropagation()">
+      <button class="btn-close btn-close-white mb-2" (click)="closeVideoModal()" aria-label="إغلاق"></button>
+      <div class="ratio ratio-16x9 rounded-3 overflow-hidden">
+        <iframe src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1" title="معاينة الدورة" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Enroll Modal -->
+@if (isEnrollModalOpen()) {
+  <div class="modal-backdrop-custom" (click)="closeEnrollModal()">
+    <div class="modal-dialog-custom p-4 bg-white rounded-4" (click)="$event.stopPropagation()">
+      <button class="modal-close-btn" (click)="closeEnrollModal()" aria-label="إغلاق"><i class="fas fa-times"></i></button>
+      <h3 class="text-center font-serif mb-2">التسجيل في الدورة</h3>
+      <p class="text-center text-muted small mb-4">أساسيات إدارة المشاريع الاحترافية (PMP)</p>
+
+      <form (submit)="onEnrollSubmit($event)">
+        <div class="mb-3">
+          <label class="form-label fw-bold">الاسم الكامل</label>
+          <input type="text" class="form-control-custom" placeholder="اكتب اسمك" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-bold">البريد الإلكتروني</label>
+          <input type="email" class="form-control-custom" placeholder="example@email.com" required>
+        </div>
+        <div class="mb-4">
+          <label class="form-label fw-bold">رقم الجوال</label>
+          <input type="tel" class="form-control-custom" placeholder="05xxxxxxxx" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary-custom w-100">تأكيد التسجيل والدفع (490 ر.س)</button>
+      </form>
+    </div>
+  </div>
+}
+
+<!-- Toast Notification -->
+@if (showEnrollToast()) {
+  <div class="toast-notif show">
+    <i class="fas fa-check-circle text-success fs-4"></i>
+    <span>تم استلام طلب تسجيلك بنجاح! سنرسل لك تفاصيل الدخول عبر البريد الإلكتروني.</span>
+  </div>
+}

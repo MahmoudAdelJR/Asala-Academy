@@ -1,0 +1,172 @@
+<!-- Diploma Hero -->
+<section class="diploma-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a routerLink="/">الرئيسية</a></li>
+        <li class="breadcrumb-item"><a routerLink="/diplomas">الدبلومات</a></li>
+        <li class="breadcrumb-item active" aria-current="page">الإدارة الاستراتيجية</li>
+      </ol>
+    </nav>
+
+    <span class="badge bg-accent-custom mb-3">الإدارة والقيادة</span>
+    <h1 class="hero-title mb-3">دبلوم الإدارة الاستراتيجية والقيادة المؤسسية</h1>
+    <p class="hero-subtitle mb-4">
+      برنامج مكثف لمدة 6 أشهر مصمم لإعداد وتأهيل القيادات التنفيذية ومديري الإدارات.
+    </p>
+
+    <div class="hero-stats d-flex gap-4 flex-wrap text-white-50 small align-items-center">
+      <span><i class="fas fa-clock ms-1 text-accent"></i> 6 أشهر (120 ساعة)</span>
+      <span>•</span>
+      <span><i class="fas fa-signal ms-1 text-accent"></i> مستوى متقدم</span>
+      <span>•</span>
+      <span><i class="fas fa-language ms-1 text-accent"></i> اللغة العربية</span>
+      <span>•</span>
+      <span><i class="fas fa-certificate ms-1 text-accent"></i> شهادة معتمدة</span>
+    </div>
+  </div>
+</section>
+
+<!-- Main Section -->
+<section class="section-pad">
+  <div class="container">
+    <div class="diploma-layout">
+
+      <!-- Main Content -->
+      <main class="diploma-main">
+        
+        <!-- Navigation Tabs -->
+        <div class="content-nav mb-4 border-bottom pb-2">
+          <button type="button" class="d-tab" [class.active]="activeTab() === 'overview'" (click)="setTab('overview')">نظرة عامة</button>
+          <button type="button" class="d-tab" [class.active]="activeTab() === 'curriculum'" (click)="setTab('curriculum')">المنهج الدراسي</button>
+          <button type="button" class="d-tab" [class.active]="activeTab() === 'instructor'" (click)="setTab('instructor')">المدرب الخبير</button>
+        </div>
+
+        <!-- Overview Panel -->
+        @if (activeTab() === 'overview') {
+          <div class="tab-panel mb-5">
+            <h2 class="fs-4 fw-bold text-primary-dark mb-3">نظرة عامة على الدبلوم</h2>
+            <p class="text-muted leading-relaxed mb-4">
+              برنامج دبلوم الإدارة الاستراتيجية والقيادة مصمم لإعداد جيل من القادة القادرين على قيادة التغيير في مؤسساتهم. يغطي البرنامج أحدث النظريات الإدارية والتطبيقات العملية في صناعة القرار، بناء الفرق، وإدارة الموارد بكفاءة.
+            </p>
+
+            <div class="row g-4 mb-4">
+              <div class="col-md-6">
+                <div class="p-3 bg-light rounded-3 border">
+                  <h4 class="fs-6 fw-bold text-primary-dark mb-2"><i class="fas fa-bullseye text-primary ms-2"></i> اهداف الدبلوم</h4>
+                  <p class="text-muted small mb-0">تطوير مهاراتك التخطيطية، تمكينك من اتخاذ القرارات الاستراتيجية، وإتقان حل المشكلات الإدارية المعقدة.</p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 bg-light rounded-3 border">
+                  <h4 class="fs-6 fw-bold text-primary-dark mb-2"><i class="fas fa-user-check text-primary ms-2"></i> الموهوبون والمستهدفون</h4>
+                  <p class="text-muted small mb-0">المدراء الشركاء، رؤساء الأقسام، الموظفون المرشحون للترقية الإدارية، ورواد الأعمال.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- Curriculum Panel -->
+        @if (activeTab() === 'curriculum') {
+          <div class="tab-panel mb-5">
+            <h2 class="fs-4 fw-bold text-primary-dark mb-4">المحاور التعليمية الرئيسية</h2>
+            <div class="d-flex flex-column gap-3">
+              <div class="p-3 border rounded-3 bg-white shadow-sm">
+                <h4 class="fs-6 fw-bold mb-1">المحور الأول: التفكير والتخطيط الاستراتيجي</h4>
+                <p class="text-muted small mb-0">تحليل البيئة الداخلية والخارجية (SWOT & PESTEL)، صياغة الرؤية والرسالة، ووضع الأهداف الكبرى.</p>
+              </div>
+              <div class="p-3 border rounded-3 bg-white shadow-sm">
+                <h4 class="fs-6 fw-bold mb-1">المحور الثاني: القيادة وبناء فرق العمل</h4>
+                <p class="text-muted small mb-0">أنماط القيادة الحديثة، الذكاء العاطفي القيادي، إدارة الصراعات والتفاوض المؤسسي.</p>
+              </div>
+              <div class="p-3 border rounded-3 bg-white shadow-sm">
+                <h4 class="fs-6 fw-bold mb-1">المحور الثالث: إدارة التغيير والمشاريع الاستراتيجية</h4>
+                <p class="text-muted small mb-0">نموذج كوتر لإدارة التغيير، متابعة الأداء ومؤشرات KPI، والمشروع الختامي للتخرج.</p>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- Instructor Panel -->
+        @if (activeTab() === 'instructor') {
+          <div class="tab-panel mb-5">
+            <h2 class="fs-4 fw-bold text-primary-dark mb-4">نخبة من المدربين المستشارين</h2>
+            <div class="instructor-card p-4 rounded-4 border bg-white shadow-sm d-flex gap-4 align-items-center">
+              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&q=80" alt="د. خالد العمري" class="rounded-circle" width="80" height="80" style="object-fit: cover;">
+              <div>
+                <h3 class="fs-5 fw-bold mb-1">د. خالد العمري</h3>
+                <span class="text-primary fw-bold small d-block mb-1">استشاري التطوير الإداري والقيادي</span>
+                <p class="text-muted small mb-0">يقود الدبلوم فريق متكامل من الاستشاريين ذوي الخبرة الميدانية العميقة في كبرى الشركات.</p>
+              </div>
+            </div>
+          </div>
+        }
+
+      </main>
+
+      <!-- Sticky Sidebar -->
+      <aside class="diploma-sidebar">
+        <div class="sidebar-card p-4 bg-white rounded-4 border shadow-sm sticky-sidebar">
+          
+          <div class="price-box text-center mb-4 pb-3 border-bottom">
+            <h3 class="display-6 font-serif text-primary mb-1 fw-bold">2,500 ر.س</h3>
+            <span class="text-muted small">شامل الحقائب التدريبية والشهادة المعتمدة</span>
+          </div>
+
+          <button type="button" class="btn btn-primary-custom btn-lg w-100 mb-3" (click)="openApplyModal()">
+            <span>تقديم طلب الالتحاق <i class="fas fa-pen ms-2"></i></span>
+          </button>
+
+          <div class="checklist d-flex flex-column gap-2 small text-muted">
+            <div><i class="fas fa-check text-primary ms-2"></i> شهادة معتمدة موثقة برقم تسلسلي</div>
+            <div><i class="fas fa-check text-primary ms-2"></i> حقائب تدريبية وملفات PDF مخصصة</div>
+            <div><i class="fas fa-check text-primary ms-2"></i> مشروع تخرج تطبيقي تحت إشراف مستشار</div>
+            <div><i class="fas fa-check text-primary ms-2"></i> إمكانية التقسيط على دفعات ميسرة</div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- Apply Modal -->
+@if (isApplyModalOpen()) {
+  <div class="modal-backdrop-custom" (click)="closeApplyModal()">
+    <div class="modal-dialog-custom p-4 bg-white rounded-4" (click)="$event.stopPropagation()">
+      <button class="modal-close-btn" (click)="closeApplyModal()" aria-label="إغلاق"><i class="fas fa-times"></i></button>
+      <h3 class="text-center font-serif mb-2">تقديم طلب الالتحاق بالدبلوم</h3>
+      <p class="text-center text-muted small mb-4">دبلوم الإدارة الاستراتيجية والقيادة المؤسسية</p>
+
+      <form (submit)="onApplySubmit($event)">
+        <div class="mb-3">
+          <label class="form-label fw-bold">الاسم الكامل</label>
+          <input type="text" class="form-control-custom" placeholder="اكتب اسمك" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-bold">البريد الإلكتروني</label>
+          <input type="email" class="form-control-custom" placeholder="example@email.com" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-bold">رقم الجوال</label>
+          <input type="tel" class="form-control-custom" placeholder="05xxxxxxxx" required>
+        </div>
+        <div class="mb-4">
+          <label class="form-label fw-bold">المؤهل الحالي / المسمى الوظيفي</label>
+          <input type="text" class="form-control-custom" placeholder="مثال: مدير قسم / بكالوريوس" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary-custom w-100">إرسال الطلب وسيتم التواصل معك</button>
+      </form>
+    </div>
+  </div>
+}
+
+<!-- Toast -->
+@if (showApplyToast()) {
+  <div class="toast-notif show">
+    <i class="fas fa-check-circle text-success fs-4"></i>
+    <span>تم استلام طلب التقديم بنجاح! سيتواصل معك مستشار القبول والتسجيل قريباً.</span>
+  </div>
+}

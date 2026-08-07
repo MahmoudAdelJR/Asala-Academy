@@ -1,0 +1,77 @@
+<!-- Page Header -->
+<section class="page-header text-center">
+  <div class="container">
+    <span class="section-eyebrow mb-2">نخبة الخبراء</span>
+    <h1>فريق المدربين والاستشاريين</h1>
+    <p class="section-subtitle mx-auto">
+      يتكون كادرنا التدريبي من نخبة من الممارسين والخبراء الأكاديميين ذوي الخبرات الميدانية الواسعة في مختلف القطاعات.
+    </p>
+  </div>
+</section>
+
+<!-- Content Section -->
+<section class="section-pad">
+  <div class="container">
+
+    <!-- Category Filter Pills -->
+    <div class="filter-bar mb-4 text-center">
+      <div class="d-flex gap-2 flex-wrap justify-content-center">
+        @for (cat of categories; track cat.id) {
+          <button type="button" 
+                  class="filter-btn" 
+                  [class.active]="selectedCategory() === cat.id"
+                  (click)="setCategory(cat.id)">
+            {{ cat.label }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Instructors Grid -->
+    <div class="row g-4">
+      @for (inst of filteredInstructors; track inst.id) {
+        <div class="col-lg-3 col-md-6">
+          <div class="instructor-card card-hover-effect h-100 p-0 rounded-4 overflow-hidden bg-white border shadow-sm d-flex flex-column justify-content-between">
+            <div>
+              <div class="ic-image-wrap position-relative">
+                <img [src]="inst.image" [alt]="inst.name" class="w-100" style="height: 260px; object-fit: cover;">
+                <div class="ic-social-overlay position-absolute bottom-0 start-0 m-3 d-flex gap-2">
+                  <a href="#" class="btn btn-sm btn-light rounded-circle" aria-label="LinkedIn"><i class="fab fa-linkedin-in text-primary"></i></a>
+                  <a href="#" class="btn btn-sm btn-light rounded-circle" aria-label="Email"><i class="fas fa-envelope text-primary"></i></a>
+                </div>
+              </div>
+
+              <div class="ic-body p-4 text-center">
+                <span class="ic-role d-block text-primary fw-bold small mb-1">{{ inst.role }}</span>
+                <h3 class="ic-name fs-5 fw-bold mb-2">
+                  <a [routerLink]="['/instructors', inst.id]" class="text-primary-dark text-decoration-none">{{ inst.name }}</a>
+                </h3>
+                <p class="ic-bio text-muted extra-small leading-relaxed mb-3">{{ inst.bio }}</p>
+
+                <div class="d-flex justify-content-center gap-3 text-muted extra-small pt-2 border-top">
+                  <span><i class="fas fa-star text-warning ms-1"></i> {{ inst.rating }}</span>
+                  <span><i class="fas fa-book-open text-primary ms-1"></i> {{ inst.coursesCount }} دورات</span>
+                  <span><i class="fas fa-users text-primary ms-1"></i> {{ inst.studentsCount }} متدرب</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-3 border-top bg-light text-center">
+              <a [routerLink]="['/instructors', inst.id]" class="btn btn-outline-primary btn-sm w-100 rounded-pill">
+                الملف الشخصي <i class="fas fa-arrow-left ms-1"></i>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      } @empty {
+        <div class="col-12 text-center py-5">
+          <i class="fas fa-user-slash text-muted fs-1 mb-3"></i>
+          <h3>لا يوجد مدربين بهذا التخصص</h3>
+          <p class="text-muted">اختر تخصصاً آخر لمشاهدة المدربين.</p>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,84 @@
+<!-- Search Header Bar -->
+<section class="search-header text-center">
+  <div class="container">
+    <div class="search-box-large position-relative mx-auto mb-3" style="max-width: 600px;">
+      <i class="fas fa-search search-icon-large position-absolute top-50 start-0 translate-middle-y ms-3 text-muted fs-5"></i>
+      <input type="text" 
+             class="form-control-custom rounded-pill ps-5 pe-4 py-3 fs-5" 
+             [value]="searchQuery()" 
+             (input)="onSearchInput($event)"
+             placeholder="ابحث عن دورة، مهارة، أو مدرب...">
+    </div>
+    <p class="search-meta text-white-80 small mb-0">
+      نتائج البحث عن: <strong class="text-white">"{{ searchQuery() }}"</strong> — تم العثور على <span class="badge bg-light text-primary border">{{ filteredResults.length }}</span> نتائج
+    </p>
+  </div>
+</section>
+
+<!-- Content Section -->
+<section class="section-pad">
+  <div class="container">
+
+    <!-- Category Filter Tabs -->
+    <div class="d-flex justify-content-center gap-2 mb-4 flex-wrap">
+      <button type="button" class="sr-tab-btn" [class.active]="selectedType() === 'all'" (click)="setTypeFilter('all')">
+        الكل ({{ allResults.length }})
+      </button>
+      <button type="button" class="sr-tab-btn" [class.active]="selectedType() === 'course'" (click)="setTypeFilter('course')">
+        الدورات التدريبية
+      </button>
+      <button type="button" class="sr-tab-btn" [class.active]="selectedType() === 'instructor'" (click)="setTypeFilter('instructor')">
+        المدربين
+      </button>
+      <button type="button" class="sr-tab-btn" [class.active]="selectedType() === 'article'" (click)="setTypeFilter('article')">
+        المقالات الإثرائية
+      </button>
+    </div>
+
+    <!-- Results Grid -->
+    <div class="row g-4">
+      @for (item of filteredResults; track item.id) {
+        <div class="col-lg-6">
+          <div class="search-result-card p-4 rounded-4 bg-white border shadow-sm h-100 d-flex gap-3 card-hover-effect">
+            <img [src]="item.image" [alt]="item.title" class="rounded-3 flex-shrink-0" width="110" height="110" style="object-fit: cover;">
+            
+            <div class="d-flex flex-column justify-content-between flex-grow-1">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="badge bg-light text-primary border extra-small">{{ item.typeLabel }}</span>
+                  @if (item.rating) {
+                    <span class="extra-small text-muted"><i class="fas fa-star text-warning ms-1"></i> {{ item.rating }}</span>
+                  }
+                </div>
+
+                <h3 class="fs-6 fw-bold mb-2">
+                  <a [routerLink]="item.link" class="text-primary-dark text-decoration-none">{{ item.title }}</a>
+                </h3>
+
+                <p class="text-muted extra-small leading-relaxed mb-2">{{ item.snippet }}</p>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                @if (item.price) {
+                  <span class="fw-bold text-primary small">{{ item.price }} ر.س</span>
+                } @else {
+                  <span class="extra-small text-muted">عرض التفاصيل</span>
+                }
+                <a [routerLink]="item.link" class="btn btn-outline-primary btn-sm rounded-pill">
+                  الانتقال صفحة <i class="fas fa-arrow-left ms-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <div class="col-12 text-center py-5">
+          <i class="fas fa-search-minus text-muted fs-1 mb-3"></i>
+          <h3>لم نجد نتائج تطابق بحثك</h3>
+          <p class="text-muted">تأكد من كتابة الكلمات بشكل صحيح أو جرب البحث بكلمات عامة مثل "إدارة" أو "تسويق".</p>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>

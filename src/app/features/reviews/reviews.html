@@ -1,0 +1,181 @@
+<!-- Page Header -->
+<section class="page-header text-center">
+  <div class="container">
+    <span class="section-eyebrow mb-2">آراء وتجارب المتدربين</span>
+    <h1>ماذا يقول خرّيجونا عنا؟</h1>
+    <p class="section-subtitle mx-auto">
+      نفتخر بثقة آلاف المتدربين الذين شاركونا رحلتهم نحو التميز. اقرأ تجاربهم الحقيقية وانضم إلى مجتمع الناجحين.
+    </p>
+  </div>
+</section>
+
+<!-- Summary Breakdown Section -->
+<section class="summary-section">
+  <div class="container">
+    <div class="summary-card p-4 rounded-4 shadow-sm bg-white border">
+      <div class="row align-items-center g-4">
+        
+        <!-- Big Overall Rating -->
+        <div class="col-lg-4 text-center border-end-lg">
+          <div class="rating-big display- large text-primary font-serif">4.8</div>
+          <div class="rating-stars text-warning fs-5 my-2">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+          </div>
+          <div class="text-muted small">بناءً على 850 تقييم موثق</div>
+        </div>
+
+        <!-- Rating Distribution Progress Bars -->
+        <div class="col-lg-8">
+          <div class="d-flex flex-column gap-2">
+            <div class="d-flex align-items-center gap-3">
+              <span class="small fw-bold min-width-60">5 نجوم</span>
+              <div class="progress flex-grow-1" style="height: 10px;">
+                <div class="progress-bar bg-warning" style="width: 80%"></div>
+              </div>
+              <span class="small text-muted min-width-40">80%</span>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+              <span class="small fw-bold min-width-60">4 نجوم</span>
+              <div class="progress flex-grow-1" style="height: 10px;">
+                <div class="progress-bar bg-warning" style="width: 15%"></div>
+              </div>
+              <span class="small text-muted min-width-40">15%</span>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+              <span class="small fw-bold min-width-60">3 نجوم</span>
+              <div class="progress flex-grow-1" style="height: 10px;">
+                <div class="progress-bar bg-warning" style="width: 3%"></div>
+              </div>
+              <span class="small text-muted min-width-40">3%</span>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+              <span class="small fw-bold min-width-60">نجمتان</span>
+              <div class="progress flex-grow-1" style="height: 10px;">
+                <div class="progress-bar bg-warning" style="width: 1%"></div>
+              </div>
+              <span class="small text-muted min-width-40">1%</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Filter Pills & Reviews Grid Section -->
+<section class="section-pad">
+  <div class="container">
+    
+    <!-- Rating Filter Pills -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+      <div class="d-flex gap-2 flex-wrap">
+        @for (opt of filterOptions; track opt.id) {
+          <button type="button" 
+                  class="filter-pill" 
+                  [class.active]="selectedRatingFilter() === opt.id"
+                  (click)="setFilter(opt.id)">
+            {{ opt.label }}
+          </button>
+        }
+      </div>
+
+      <button class="btn btn-primary-custom" (click)="openModal()">
+        <i class="fas fa-pen ms-2"></i> أضف تقييمك الآن
+      </button>
+    </div>
+
+    <!-- Reviews Grid -->
+    <div class="row g-4">
+      @for (review of filteredReviews; track review.id) {
+        <div class="col-lg-6">
+          <div class="review-card p-4 rounded-4 bg-white border shadow-sm h-100 card-hover-effect">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="avatar-circle bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold fs-5" style="width: 48px; height: 48px;">
+                  {{ review.avatarLetter }}
+                </div>
+                <div>
+                  <h4 class="fs-6 fw-bold mb-1">{{ review.name }}</h4>
+                  <span class="badge bg-light text-primary border"><i class="fas fa-graduation-cap ms-1"></i> {{ review.course }}</span>
+                </div>
+              </div>
+              <span class="text-muted extra-small">{{ review.date }}</span>
+            </div>
+
+            <div class="text-warning mb-3">
+              @for (star of [1,2,3,4,5]; track star) {
+                <i [class]="star <= review.rating ? 'fas fa-star' : 'far fa-star'"></i>
+              }
+            </div>
+
+            <p class="text-muted small leading-relaxed mb-3">{{ review.content }}</p>
+
+            @if (review.isVerified) {
+              <div class="verified-badge text-success small fw-bold">
+                <i class="fas fa-check-circle ms-1"></i> متدرب موثق (تم التحقق من الشهادة)
+              </div>
+            }
+          </div>
+        </div>
+      } @empty {
+        <div class="col-12 text-center py-5">
+          <i class="fas fa-star-half-alt text-muted fs-1 mb-3"></i>
+          <h3>لا توجد تقييمات بهذا الفلتر</h3>
+          <p class="text-muted">اختر تقييماً آخر لمشاهدة الآراء.</p>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>
+
+<!-- Review Submission Modal -->
+@if (isReviewModalOpen()) {
+  <div class="modal-backdrop-custom" (click)="closeModal()">
+    <div class="modal-dialog-custom p-4 bg-white rounded-4" (click)="$event.stopPropagation()">
+      <button class="modal-close-btn" (click)="closeModal()" aria-label="إغلاق"><i class="fas fa-times"></i></button>
+      <h3 class="text-center font-serif mb-2">أضف تقييمك</h3>
+      <p class="text-center text-muted small mb-4">ساعدنا في تحسين جودة خدماتنا وبرامجنا التدريبية</p>
+
+      <form (submit)="onReviewSubmit($event)">
+        <div class="mb-4 text-center">
+          <label class="form-label d-block fw-bold mb-2">التقييم العام</label>
+          <div class="star-rating fs-2 text-warning" style="cursor: pointer;">
+            @for (star of [1,2,3,4,5]; track star) {
+              <i [class]="star <= selectedStar() ? 'fas fa-star' : 'far fa-star'" (click)="setStar(star)"></i>
+            }
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-bold">اسمك الكامل</label>
+          <input type="text" class="form-control-custom" placeholder="اسمك" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-bold">الدورة التي التحقت بها</label>
+          <input type="text" class="form-control-custom" placeholder="اسم الدورة" required>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label fw-bold">رأيك في الدورة</label>
+          <textarea class="form-control-custom" rows="4" placeholder="اكتب تجربتك هنا..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary-custom w-100">إرسال التقييم</button>
+      </form>
+    </div>
+  </div>
+}
+
+<!-- Toast Notification -->
+@if (showToast()) {
+  <div class="toast-notif show">
+    <i class="fas fa-check-circle text-success fs-4"></i>
+    <span>شكراً لك! سيتم نشر تقييمك بعد المراجعة.</span>
+  </div>
+}

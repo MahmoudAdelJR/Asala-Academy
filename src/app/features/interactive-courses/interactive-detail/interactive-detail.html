@@ -1,0 +1,145 @@
+<!-- Workshop Hero -->
+<section class="workshop-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a routerLink="/">الرئيسية</a></li>
+        <li class="breadcrumb-item"><a routerLink="/interactive-courses">الورش التفاعلية</a></li>
+        <li class="breadcrumb-item active" aria-current="page">العروض التقديمية</li>
+      </ol>
+    </nav>
+
+    <div class="d-flex gap-2 mb-3">
+      <span class="badge bg-danger px-3 py-2 rounded-pill"><i class="fas fa-circle ms-1 fs-6"></i> بث مباشر (Zoom)</span>
+      <span class="badge bg-warning text-dark px-3 py-2 rounded-pill">متبقي 5 مقاعد فقط</span>
+    </div>
+
+    <h1 class="hero-title mb-3">ورشة عمل: احتراف العروض التقديمية المؤثرة</h1>
+    <p class="hero-subtitle mb-4">
+      جلسة تفاعلية حية لمدة 4 ساعات لتعلم فن الإلقاء والتأثير، وتصميم السلايدات الاحترافية، وإبهار الحضور.
+    </p>
+
+    <div class="hero-stats d-flex gap-4 flex-wrap text-white-50 small align-items-center">
+      <span><i class="far fa-calendar-alt ms-1 text-accent"></i> السبت، 15 يونيو 2026</span>
+      <span>•</span>
+      <span><i class="far fa-clock ms-1 text-accent"></i> 4:00 م - 8:00 م (4 ساعات)</span>
+      <span>•</span>
+      <span><i class="fas fa-user-tie ms-1 text-accent"></i> تقديم: أ. سارة الأحمد</span>
+    </div>
+  </div>
+</section>
+
+<!-- Content Section -->
+<section class="section-pad">
+  <div class="container">
+    <div class="workshop-layout">
+
+      <!-- Main Content -->
+      <main class="workshop-main">
+        <div class="p-4 p-md-5 bg-white rounded-4 border shadow-sm mb-4">
+          <h2 class="fs-4 fw-bold text-primary-dark mb-3">عن هذه الورشة التفاعلية</h2>
+          <p class="text-muted leading-relaxed mb-4">
+            العرض التقديمي المتميز هو مفتاحك لإقناع الإدارة، جذب المستثمرين، أو شرح الأفكار المعقدة لشركائك. في هذه الورشة الحية، لن تكتفي بالاستماع بل ستتدرب عملياً وتتلقى تقييماً مباشراً على أدائك.
+          </p>
+
+          <h3 class="fs-5 fw-bold text-primary-dark mb-3">أبرز المحاور التي سنغطيها:</h3>
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <div class="d-flex align-items-start gap-2">
+                <i class="fas fa-check-circle text-primary mt-1"></i>
+                <span>بناء هيكل القصة (Storytelling) في العرض.</span>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="d-flex align-items-start gap-2">
+                <i class="fas fa-check-circle text-primary mt-1"></i>
+                <span>قواعد تصميم السلايدات وفق مبدأ البساطة.</span>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="d-flex align-items-start gap-2">
+                <i class="fas fa-check-circle text-primary mt-1"></i>
+                <span>التحكم بلغة الجسد ونبرة الصوت أثناء التحدث.</span>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="d-flex align-items-start gap-2">
+                <i class="fas fa-check-circle text-primary mt-1"></i>
+                <span>التعامل بثقة مع أسئلة الجمهور المحرجة.</span>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="fs-5 fw-bold text-primary-dark mb-3">المدربة</h3>
+          <div class="d-flex gap-3 align-items-center p-3 bg-light rounded-3">
+            <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=200&q=80" alt="أ. سارة الأحمد" class="rounded-circle" width="70" height="70" style="object-fit: cover;">
+            <div>
+              <h4 class="fs-6 fw-bold mb-1">أ. سارة الأحمد</h4>
+              <span class="text-primary small fw-bold d-block mb-1">مستشارة التواصل الجماهيري والتأثير</span>
+              <p class="text-muted extra-small mb-0">درّبت أكثر من 2,000 قيادي وممثل شركات على التحدث أمام الجمهور.</p>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Sidebar -->
+      <aside class="workshop-sidebar">
+        <div class="sidebar-card p-4 bg-white rounded-4 border shadow-sm sticky-sidebar">
+          
+          <div class="price-box text-center mb-4 pb-3 border-bottom">
+            <h3 class="display-6 font-serif text-primary mb-1 fw-bold">350 ر.س</h3>
+            <span class="text-muted small">شامل المادة التدريبية والشهادة التفاعلية</span>
+          </div>
+
+          <button type="button" class="btn btn-primary-custom btn-lg w-100 mb-3" (click)="openBookingModal()">
+            <span>حجز مقعد الآن <i class="fas fa-ticket-alt ms-2"></i></span>
+          </button>
+
+          <div class="checklist d-flex flex-column gap-2 small text-muted">
+            <div><i class="fas fa-video text-primary ms-2"></i> جلسة ممتدة لـ 4 ساعات بث مباشر</div>
+            <div><i class="fas fa-comments text-primary ms-2"></i> نقاش وتطبيق عملي مباشر مع المدربة</div>
+            <div><i class="fas fa-file-pdf text-primary ms-2"></i> ملخص القواعد الذهبية للعروض (PDF)</div>
+            <div><i class="fas fa-award text-primary ms-2"></i> شهادة حضور ورشة عمل موثقة</div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- Booking Modal -->
+@if (isBookingModalOpen()) {
+  <div class="modal-backdrop-custom" (click)="closeBookingModal()">
+    <div class="modal-dialog-custom p-4 bg-white rounded-4" (click)="$event.stopPropagation()">
+      <button class="modal-close-btn" (click)="closeBookingModal()" aria-label="إغلاق"><i class="fas fa-times"></i></button>
+      <h3 class="text-center font-serif mb-2">حجز مقعد في الورشة</h3>
+      <p class="text-center text-muted small mb-4">ورشة عمل: احتراف العروض التقديمية المؤثرة</p>
+
+      <form (submit)="onBookingSubmit($event)">
+        <div class="mb-3">
+          <label class="form-label fw-bold">الاسم الكامل</label>
+          <input type="text" class="form-control-custom" placeholder="اكتب اسمك" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-bold">البريد الإلكتروني</label>
+          <input type="email" class="form-control-custom" placeholder="example@email.com" required>
+        </div>
+        <div class="mb-4">
+          <label class="form-label fw-bold">رقم الجوال</label>
+          <input type="tel" class="form-control-custom" placeholder="05xxxxxxxx" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary-custom w-100">تأكيد الحجز والدفع (350 ر.س)</button>
+      </form>
+    </div>
+  </div>
+}
+
+<!-- Toast -->
+@if (showBookingToast()) {
+  <div class="toast-notif show">
+    <i class="fas fa-check-circle text-success fs-4"></i>
+    <span>تم تأكيد حجزك بنجاح! تم إرسال رابط الزوم وتفاصيل الورشة إلى بريدك الإلكتروني.</span>
+  </div>
+}

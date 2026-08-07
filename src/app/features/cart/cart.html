@@ -1,0 +1,202 @@
+@if (isPaymentSuccess()) {
+  <!-- Payment Success View (payment-success.html) -->
+  <section class="section-pad py-5 my-4">
+    <div class="container text-center">
+      <div class="success-card p-5 bg-white rounded-4 border shadow-sm mx-auto" style="max-width: 600px;">
+        <div class="success-icon bg-success text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-4" style="width: 80px; height: 80px; font-size: 2.2rem;">
+          <i class="fas fa-check"></i>
+        </div>
+
+        <h1 class="font-serif fs-2 fw-bold text-primary-dark mb-2">تمت عملية الدفع بنجاح!</h1>
+        <p class="text-muted small mb-4">
+          شكراً لتسجيلك في أكاديمية الأصالة. تم إرسال فاتورة الدفع وتفاصيل تفعيل الدورات إلى بريدك الإلكتروني.
+        </p>
+
+        <div class="p-3 bg-light rounded-3 text-start small mb-4">
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted">رقم العملية:</span>
+            <strong class="font-monospace">#ASL-948201</strong>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted">المبلغ المدفوع:</span>
+            <strong class="text-primary">{{ total }} ر.س</strong>
+          </div>
+          <div class="d-flex justify-content-between">
+            <span class="text-muted">طريقة الدفع:</span>
+            <strong>{{ paymentMethod() === 'mada' ? 'مدى (Mada)' : (paymentMethod() === 'credit' ? 'بطاقة ائتمانية' : 'Apple Pay') }}</strong>
+          </div>
+        </div>
+
+        <div class="d-flex gap-3 justify-content-center">
+          <a routerLink="/" class="btn btn-primary-custom">
+            الذهاب للدورات <i class="fas fa-arrow-left ms-1"></i>
+          </a>
+          <a routerLink="/profile" class="btn btn-outline-secondary">
+            حسابي الشخصي
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+} @else {
+  <!-- Cart & Checkout View -->
+  <section class="page-header text-center">
+    <div class="container">
+      <span class="section-eyebrow mb-2">سلة الشراء</span>
+      <h1>إتمام طلب التسجيل والدفع</h1>
+      <p class="section-subtitle mx-auto">
+        راجِع البرامج التدريبية المضافة لسلتك، أدخل كود الخصم، واختر طريقة الدفع الآمنة لتفعيل حسابك فوراً.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="cart-layout">
+
+        <!-- Cart Items & Checkout Form Left -->
+        <main class="cart-main">
+          
+          <!-- Cart Items List -->
+          <div class="p-4 bg-white rounded-4 border shadow-sm mb-4">
+            <h3 class="fs-5 fw-bold text-primary-dark mb-3 pb-2 border-bottom">الدورات المضافة ({{ cartItems().length }})</h3>
+
+            <div class="d-flex flex-column gap-3">
+              @for (item of cartItems(); track item.id) {
+                <div class="cart-item-row d-flex align-items-center justify-content-between p-3 bg-light rounded-3">
+                  <div class="d-flex align-items-center gap-3">
+                    <img [src]="item.image" [alt]="item.title" class="rounded-3" width="70" height="70" style="object-fit: cover;">
+                    <div>
+                      <h4 class="fs-6 fw-bold mb-1 text-primary-dark">{{ item.title }}</h4>
+                      <span class="extra-small text-muted">المدرب: {{ item.instructor }}</span>
+                    </div>
+                  </div>
+                  <div class="d-flex align-items-center gap-4">
+                    <span class="fw-bold text-primary fs-5">{{ item.price }} ر.س</span>
+                    <button type="button" class="btn btn-sm btn-outline-danger border-0 rounded-circle" (click)="removeItem(item.id)" aria-label="حذف">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </div>
+                </div>
+              } @empty {
+                <div class="text-center py-4">
+                  <i class="fas fa-shopping-cart text-muted fs-1 mb-2"></i>
+                  <p class="text-muted mb-0">سلة الشراء فارغة حالياً.</p>
+                </div>
+              }
+            </div>
+          </div>
+
+          <!-- Checkout Payment Form -->
+          <div class="p-4 p-md-5 bg-white rounded-4 border shadow-sm">
+            <h3 class="fs-5 fw-bold text-primary-dark mb-4 pb-2 border-bottom">بيانات الدفع والفاتورة</h3>
+
+            <!-- Payment Method Selector Tabs -->
+            <div class="payment-methods d-flex gap-3 mb-4">
+              <button type="button" class="pay-btn flex-grow-1" [class.active]="paymentMethod() === 'mada'" (click)="setPaymentMethod('mada')">
+                <i class="fas fa-credit-card ms-2"></i> مدى (Mada)
+              </button>
+              <button type="button" class="pay-btn flex-grow-1" [class.active]="paymentMethod() === 'credit'" (click)="setPaymentMethod('credit')">
+                <i class="fab fa-cc-visa ms-2"></i> فيزا / ماستركارد
+              </button>
+              <button type="button" class="pay-btn flex-grow-1" [class.active]="paymentMethod() === 'apple'" (click)="setPaymentMethod('apple')">
+                <i class="fab fa-apple ms-2"></i> Apple Pay
+              </button>
+            </div>
+
+            <form [formGroup]="checkoutForm" (ngSubmit)="onSubmitCheckout()">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">الاسم الكامل <span class="text-danger">*</span></label>
+                  <input type="text" formControlName="fullName" class="form-control-custom" placeholder="اسمك كما في البطاقة">
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">البريد الإلكتروني <span class="text-danger">*</span></label>
+                  <input type="email" formControlName="email" class="form-control-custom" placeholder="example@email.com">
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">رقم الجوال <span class="text-danger">*</span></label>
+                  <input type="tel" formControlName="phone" class="form-control-custom" placeholder="05xxxxxxxx">
+                </div>
+
+                @if (paymentMethod() !== 'apple') {
+                  <div class="col-md-6">
+                    <label class="form-label fw-bold">رقم البطاقة <span class="text-danger">*</span></label>
+                    <input type="text" formControlName="cardNumber" class="form-control-custom" placeholder="0000 0000 0000 0000">
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label fw-bold">تاريخ الانتهاء <span class="text-danger">*</span></label>
+                    <input type="text" formControlName="expiry" class="form-control-custom" placeholder="MM/YY">
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label fw-bold">رمز الأمان (CVV) <span class="text-danger">*</span></label>
+                    <input type="password" formControlName="cvv" class="form-control-custom" placeholder="123">
+                  </div>
+                }
+
+                <div class="col-12 mt-4">
+                  <button type="submit" class="btn btn-primary-custom btn-lg w-100" [disabled]="isSubmitting() || cartItems().length === 0">
+                    @if (isSubmitting()) {
+                      <span><i class="fas fa-spinner fa-spin ms-2"></i> جاري إتمام العملية...</span>
+                    } @else {
+                      <span>دفع المبلغ الآن ({{ total }} ر.س) <i class="fas fa-lock ms-2"></i></span>
+                    }
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+        </main>
+
+        <!-- Order Summary Sidebar Right -->
+        <aside class="cart-sidebar">
+          <div class="sidebar-card p-4 bg-white rounded-4 border shadow-sm sticky-sidebar">
+            <h4 class="fs-6 fw-bold text-primary-dark mb-3 pb-2 border-bottom">ملخص الفاتورة</h4>
+
+            <!-- Promo Code Input -->
+            <div class="promo-box mb-4">
+              <label class="form-label extra-small text-muted">كود الخصم (جرب: ASALA10)</label>
+              <div class="input-group">
+                <input type="text" class="form-control form-control-sm" placeholder="أدخل الكود" [value]="promoCode()" (input)="promoCode.set($any($event.target).value)">
+                <button type="button" class="btn btn-outline-primary btn-sm" (click)="applyPromo()">تطبيق</button>
+              </div>
+            </div>
+
+            <!-- Price Calculations -->
+            <div class="d-flex flex-column gap-2 small text-muted mb-4 pb-3 border-bottom">
+              <div class="d-flex justify-content-between">
+                <span>المجموع الفرعي:</span>
+                <span class="text-dark fw-bold">{{ subtotal }} ر.س</span>
+              </div>
+              @if (discountPercent() > 0) {
+                <div class="d-flex justify-content-between text-success">
+                  <span>الخصم ({{ discountPercent() }}%):</span>
+                  <span>- {{ discountAmount }} ر.س</span>
+                </div>
+              }
+              <div class="d-flex justify-content-between">
+                <span>ضريبة القيمة المضافة (15%):</span>
+                <span class="text-dark fw-bold">{{ vat }} ر.س</span>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center fs-5 fw-bold text-primary-dark mb-4">
+              <span>الإجمالي النهائي:</span>
+              <span class="text-primary fs-4">{{ total }} ر.س</span>
+            </div>
+
+            <div class="security-badge text-center extra-small text-muted">
+              <i class="fas fa-shield-alt text-success ms-1 fs-6 align-middle"></i> جميع المعاملات المالية مشفرة وآمنة 100%
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+}

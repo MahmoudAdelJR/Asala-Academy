@@ -1,0 +1,39 @@
+/* ==========================================================================
+   404 Not Found Feature SCSS — 404.html Slice Styles
+   ========================================================================== */
+
+.error-section {
+  background: linear-gradient(135deg, #ffffff 0%, var(--color-bg-alt) 100%);
+  min-height: 80vh;
+
+  .shape-grid {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(32, 99, 135, 0.1) 1px, transparent 1px);
+    background-size: 30px 30px;
+    opacity: 0.5;
+  }
+
+  .error-code {
+    font-size: clamp(6rem, 15vw, 11rem);
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+  }
+}
+
+.form-control-custom {
+  width: 100%;
+  padding: 10px 14px;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-accent);
+  }
+}
+
+.leading-relaxed { line-height: 1.8; }

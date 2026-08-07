@@ -1,0 +1,183 @@
+<!-- Article Header -->
+<header class="article-header">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item"><a routerLink="/">الرئيسية</a></li>
+          <li class="breadcrumb-item"><a routerLink="/blog">المدونة</a></li>
+          <li class="breadcrumb-item active" aria-current="page">التطوير المهني</li>
+        </ol>
+      </nav>
+      <button class="btn btn-outline-light btn-sm" (click)="toggleLayout()">
+        <i class="fas fa-columns ms-1"></i> تغيير نمط العرض ({{ layoutVariant() === 'standard' ? 'موسع' : 'قياسي' }})
+      </button>
+    </div>
+
+    <span class="badge bg-primary-custom mb-3">التطوير المهني</span>
+    <h1 class="article-main-title mb-4">أهم 10 مهارات مهنية يحتاجها سوق العمل في 2026</h1>
+
+    <div class="d-flex align-items-center gap-3 flex-wrap text-white-50 small">
+      <div class="d-flex align-items-center gap-2">
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&q=80" alt="د. خالد العمري" class="rounded-circle" width="40" height="40">
+        <span class="text-white fw-bold">د. خالد العمري</span>
+      </div>
+      <span>•</span>
+      <span><i class="far fa-calendar-alt ms-1"></i> 15 يناير 2026</span>
+      <span>•</span>
+      <span><i class="far fa-clock ms-1"></i> 5 دقائق قراءة</span>
+      <span>•</span>
+      <span><i class="far fa-eye ms-1"></i> 1,420 مشاهدة</span>
+    </div>
+  </div>
+</header>
+
+<!-- Article Content & Body -->
+<main class="section-pad">
+  <div class="container">
+    <div class="row g-5" [class.justify-content-center]="layoutVariant() === 'standard'">
+
+      <!-- Main Content Column -->
+      <div class="col-lg-8">
+        
+        <!-- Cover Image -->
+        <div class="article-cover mb-4">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&q=80" alt="غلاف المقال" class="img-fluid rounded-4 shadow-sm">
+        </div>
+
+        <!-- Article Prose Body -->
+        <article class="article-prose">
+          <p class="lead">
+            يمر سوق العمل العالمي والمحلي بتغيرات متسارعة فرضتها التطورات التقنية المذهلة والتحولات الاقتصادية. أصبح امتلاك المهارات المناسبة هو الفارق الحقيقي بين البقاء والنمو المهني المستمر.
+          </p>
+
+          <h2>1. التفكير النقدي وحل المشكلات المعقدة</h2>
+          <p>
+            تتطلب البيئات الحديثة قدرة عالية على تحليل البيانات المتاحة، وتقييم البدائل بشكل منطقي وموضوعي لاتخاذ قرارات مدروسة في الأوقات الحرج.
+          </p>
+
+          <h2>2. الذكاء الاصطناعي وتحليل البيانات</h2>
+          <p>
+            لم يعد التعامل مع أدوات الذكاء الاصطناعي مقتصرًا على المهندسين والتقنيين، بل أصبح مهارة أساسية لكافة التخصصات لرفع الإنتاجية وتسهيل مهام العمل اليومية.
+          </p>
+
+          <blockquote class="article-quote">
+            "التعلم المستمر وتطوير المهارات ليس مجرد خيار وظيفي، بل هو الاستثمار الأهم في مستقبلك المهني."
+          </blockquote>
+
+          <h2>3. الذكاء العاطفي والمرونة المهنية</h2>
+          <p>
+            فهم المشاعر وإدارتها وبناء علاقات عمل إيجابية والتكيف السريع مع المتغيرات المستمرة في بيئة العمل من أهم ركائز القيادة والعمل الجماعي الناجح.
+          </p>
+        </article>
+
+        <!-- Tags & Share -->
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 py-4 my-4 border-top border-bottom">
+          <div class="d-flex gap-2 align-items-center">
+            <span class="fw-bold me-2">الوسوم:</span>
+            <span class="badge bg-light text-dark">التطوير الذاتي</span>
+            <span class="badge bg-light text-dark">سوق العمل</span>
+            <span class="badge bg-light text-dark">المهارات</span>
+          </div>
+          <div class="d-flex gap-2 align-items-center">
+            <span class="fw-bold me-2">مشاركة:</span>
+            <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <!-- Author Box -->
+        <div class="author-card d-flex gap-4 align-items-center p-4 rounded-4 mb-5">
+          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&q=80" alt="د. خالد العمري" class="rounded-circle author-avatar">
+          <div>
+            <h4 class="mb-1">د. خالد العمري</h4>
+            <p class="text-muted small mb-2">خبير التطوير المهني والمدير العام لأكاديمية الأصالة</p>
+            <p class="small text-muted mb-0">يمتلك خبرة تمتد لأكثر من 15 عاماً في تصميم البرامج التدريبية واستشارات التطوير المؤسسي.</p>
+          </div>
+        </div>
+
+        <!-- Comments Section -->
+        <section class="comments-section">
+          <h3 class="mb-4">التعليقات ({{ comments().length }})</h3>
+
+          <div class="comments-list mb-5">
+            @for (c of comments(); track c.name + c.date) {
+              <div class="comment-card d-flex gap-3 p-3 mb-3 rounded-3">
+                <img [src]="c.avatar" [alt]="c.name" class="rounded-circle" width="44" height="44">
+                <div>
+                  <div class="d-flex align-items-center gap-2 mb-1">
+                    <h5 class="mb-0 fs-6 fw-bold">{{ c.name }}</h5>
+                    <span class="text-muted extra-small">{{ c.date }}</span>
+                  </div>
+                  <p class="mb-0 text-muted small">{{ c.content }}</p>
+                </div>
+              </div>
+            }
+          </div>
+
+          <!-- Comment Form -->
+          <div class="comment-form-wrap p-4 rounded-4">
+            <h4 class="mb-3 fs-5">أضف تعليقاً</h4>
+            <form (submit)="onCommentSubmit($event, nameInput, msgInput)">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <input #nameInput type="text" class="form-control-custom" placeholder="اسمك الكامل" required>
+                </div>
+                <div class="col-md-6">
+                  <input type="email" class="form-control-custom" placeholder="بريدك الإلكتروني" required>
+                </div>
+                <div class="col-12">
+                  <textarea #msgInput class="form-control-custom" rows="3" placeholder="اكتب تعليقك هنا..." required></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-primary-custom">إرسال التعليق</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Sidebar Column (for wide layout) -->
+      @if (layoutVariant() === 'wide') {
+        <div class="col-lg-4">
+          <div class="sticky-sidebar">
+            
+            <!-- Related Articles Card -->
+            <div class="sidebar-card p-4 rounded-4 mb-4">
+              <h4 class="sc-title mb-3">مقالات ذات صلة</h4>
+              <div class="d-flex flex-column gap-3">
+                <a routerLink="/blog/2" class="related-item d-flex gap-3 text-decoration-none">
+                  <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=200&q=80" alt="مقال" class="rounded-3" width="70" height="70" style="object-fit: cover;">
+                  <div>
+                    <h6 class="text-dark mb-1 small fw-bold">كيف تختار البرنامج التدريبي المناسب؟</h6>
+                    <span class="text-muted extra-small">10 يناير 2026</span>
+                  </div>
+                </a>
+                <a routerLink="/blog/3" class="related-item d-flex gap-3 text-decoration-none">
+                  <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=200&q=80" alt="مقال" class="rounded-3" width="70" height="70" style="object-fit: cover;">
+                  <div>
+                    <h6 class="text-dark mb-1 small fw-bold">أساليب حديثة في تعليم اللغة العربية</h6>
+                    <span class="text-muted extra-small">05 يناير 2026</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <!-- Newsletter Sidebar Card -->
+            <div class="sidebar-card p-4 rounded-4 text-center text-white" style="background: var(--color-primary-dark);">
+              <i class="fas fa-envelope-open-text fs-1 mb-3 text-accent"></i>
+              <h4>لا تفوّت مقالاتنا الجديدة</h4>
+              <p class="small text-white-50 mb-3">اشترك في النشرة البريدية ليصلك كل جديد فور نشره.</p>
+              <input type="email" class="form-control mb-2" placeholder="بريدك الإلكتروني">
+              <button class="btn btn-accent w-100 fw-bold">اشترك الآن</button>
+            </div>
+
+          </div>
+        </div>
+      }
+
+    </div>
+  </div>
+</main>

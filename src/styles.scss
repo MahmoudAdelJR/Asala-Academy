@@ -1,1 +1,10 @@
-/* You can add global styles to this file, and also import other style files */
+/* ==========================================================================
+   Master Stylesheet — Asala Academy Angular Landing Application
+   ========================================================================== */
+
+@use './styles/tokens';
+@use './styles/reset';
+@use './styles/typography';
+@use './styles/layout';
+@use './styles/utilities';
+@use './styles/accessibility';

@@ -1,0 +1,185 @@
+<!-- Page Header -->
+<section class="page-header text-center">
+  <div class="container">
+    <span class="section-eyebrow mb-2">الشفافية والحماية</span>
+    <h1>الصفحات القانونية والخصوصية</h1>
+    <p class="section-subtitle mx-auto">
+      نحرص في أكاديمية الأصالة على توضيح كافة حقوقك والتزاماتك وسياسة حماية البيانات بكل شفافية ووضوح.
+    </p>
+
+    <!-- Document Tabs -->
+    <div class="d-flex justify-content-center gap-3 mt-4">
+      <button type="button" 
+              class="doc-tab-btn" 
+              [class.active]="activeTab() === 'terms'" 
+              (click)="setTab('terms')">
+        <i class="fas fa-file-contract ms-2"></i> الشروط والأحكام
+      </button>
+      <button type="button" 
+              class="doc-tab-btn" 
+              [class.active]="activeTab() === 'privacy'" 
+              (click)="setTab('privacy')">
+        <i class="fas fa-shield-alt ms-2"></i> سياسة الخصوصية
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Content Section -->
+<section class="section-pad">
+  <div class="container">
+    <div class="legal-layout">
+
+      <!-- Table of Contents Sidebar -->
+      <aside class="toc-sidebar">
+        <div class="toc-card p-4 rounded-4 bg-white border shadow-sm sticky-sidebar">
+          <h4 class="toc-title mb-3 fs-6 fw-bold">جدول المحتويات</h4>
+          <ul class="toc-list list-unstyled mb-0">
+            @if (activeTab() === 'terms') {
+              @for (item of termsToc; track item.id) {
+                <li>
+                  <a [href]="'#' + item.id" 
+                     class="toc-link" 
+                     [class.active]="activeSection() === item.id" 
+                     (click)="scrollToSection(item.id, $event)">
+                    {{ item.text }}
+                  </a>
+                </li>
+              }
+            } @else {
+              @for (item of privacyToc; track item.id) {
+                <li>
+                  <a [href]="'#' + item.id" 
+                     class="toc-link" 
+                     [class.active]="activeSection() === item.id" 
+                     (click)="scrollToSection(item.id, $event)">
+                    {{ item.text }}
+                  </a>
+                </li>
+              }
+            }
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Document Content Body -->
+      <main class="legal-content">
+
+        <!-- Terms Panel -->
+        @if (activeTab() === 'terms') {
+          <div class="legal-panel bg-white p-4 p-md-5 rounded-4 border shadow-sm">
+            <div class="update-date text-muted small mb-4">
+              <i class="far fa-calendar-alt ms-1 text-primary"></i> آخر تحديث: 1 يناير 2026
+            </div>
+
+            <section class="legal-section mb-5" id="sec1">
+              <h2><span class="num">1</span> قبول الشروط</h2>
+              <p>باستخدامك لموقع أكاديمية الأصالة الإلكتروني أو التسجيل في أي من دوراتنا أو خدماتها، فإنك تقر بأنك قد قرأت وفهمت ووافقت على الالتزام بهذه الشروط والأحكام كاملة. إذا كنت لا توافق على أي جزء من هذه الشروط، يرجى عدم استخدام المنصة.</p>
+              <div class="highlight-box p-3 rounded-3 mt-3">
+                <p class="mb-0"><i class="fas fa-info-circle text-primary ms-2"></i> استمرارك في استخدام المنصة يعتبر موافقة ضمنية على أي تعديلات قد تطرأ على الشروط مستقبلاً.</p>
+              </div>
+            </section>
+
+            <section class="legal-section mb-5" id="sec2">
+              <h2><span class="num">2</span> التعريفات</h2>
+              <p>في هذه الاتفاقية، تشير المصطلحات التالية إلى المعاني المبينة قرين كل منها:</p>
+              <ul>
+                <li><strong>"الأكاديمية"</strong> تعني أكاديمية الأصالة، الكيان القانوني المملوك لشركة الأصالة للتدريب المحدودة.</li>
+                <li><strong>"المستخدم" أو "المتدرب"</strong> يعني أي شخص طبيعي أو اعتباري يقوم بإنشاء حساب أو استخدام الخدمات المقدمة عبر المنصة.</li>
+                <li><strong>"المنصة"</strong> تعني الموقع الإلكتروني والتطبيقات المحمولة الخاصة بالأكاديمية.</li>
+                <li><strong>"المحتوى"</strong> يعني جميع المواد التعليمية، الفيديوهات، الملفات، والنصوص المتاحة على المنصة.</li>
+              </ul>
+            </section>
+
+            <section class="legal-section mb-5" id="sec3">
+              <h2><span class="num">3</span> حساب المستخدم</h2>
+              <p>للوصول إلى بعض الخدمات، يلزم إنشاء حساب. عند إنشاء حساب، يجب عليك تقديم معلومات دقيقة وكاملة ومحدثة. أنت مسؤول بالكامل عن الحفاظ على سرية كلمة المرور الخاصة بك وعن جميع الأنشطة التي تتم بموجب حسابك.</p>
+              <h3 class="fs-5 fw-bold mt-3">أمن الحساب</h3>
+              <p>تلتزم بإبلاغ الأكاديمية فوراً عن أي استخدام غير مصرح به لحسابك أو أي خرق للأمان. لا تتحمل الأكاديمية أي مسؤولية عن أي خسارة أو ضرر ناتج عن إخلالك بالتزامات أمن الحساب.</p>
+            </section>
+
+            <section class="legal-section mb-5" id="sec4">
+              <h2><span class="num">4</span> الرسوم والمدفوعات</h2>
+              <p>الوصول إلى بعض الدورات والخدمات يتطلب دفع رسوم محددة. جميع الرسوم مدفوعة مقدماً وغير قابلة للاسترداد إلا في الحالات المنصوص عليها في سياسة الاسترداد.</p>
+              <h3 class="fs-5 fw-bold mt-3">سياسة الاسترداد</h3>
+              <ul>
+                <li>يحق للمستخدم طلب استرداد المبلغ خلال <strong>أول 3 أيام</strong> من تاريخ الشراء إذا لم تتجاوز نسبة استهلاك الدورة 10%.</li>
+                <li>لا يحق للمستخدم استرداد المبلغ في حال إكمال الدورة أو تجاوز نسبة 10% من المحتوى.</li>
+                <li>تتم عمليات الاسترداد خلال 14 يوم عمل إلى نفس وسيلة الدفع الأصلية.</li>
+              </ul>
+            </section>
+
+            <section class="legal-section mb-5" id="sec5">
+              <h2><span class="num">5</span> الملكية الفكرية</h2>
+              <p>جميع المحتويات المتاحة على المنصة، بما في ذلك النصوص، الرسومات، الشعارات، الفيديوهات، والبرمجيات، هي ملك حصري لأكاديمية الأصالة ومحمية بموجب قوانين حقوق الملكية الفكرية المعمول بها.</p>
+              <h3 class="fs-5 fw-bold mt-3">القيود</h3>
+              <p>يُمنع منعاً باتاً:</p>
+              <ul>
+                <li>نسخ أو إعادة توزيع أو بيع المحتوى التدريبي لأغراض تجارية.</li>
+                <li>تحميل أو حفظ الفيديوهات على أجهزة شخصية لأغراض غير التعليم الفردي.</li>
+                <li>مشاركة بيانات الدخول الخاصة بك مع أفراد آخرين.</li>
+              </ul>
+            </section>
+
+            <section class="legal-section mb-0" id="sec6">
+              <h2><span class="num">6</span> إخلاء المسؤولية</h2>
+              <p>تُقدم الخدمات والمحتوى على المنصة "كما هي" دون أي ضمانات، صريحة كانت أو ضمنية. لا تضمن الأكاديمية أن الخدمات ستكون خالية من الأخطاء أو متوافقة مع متطلباتك المحددة، أو أن النتائج المرجوة من الدورات ستؤدي بالضرورة إلى توظيف أو ترقية.</p>
+            </section>
+          </div>
+        }
+
+        <!-- Privacy Panel -->
+        @if (activeTab() === 'privacy') {
+          <div class="legal-panel bg-white p-4 p-md-5 rounded-4 border shadow-sm">
+            <div class="update-date text-muted small mb-4">
+              <i class="far fa-calendar-alt ms-1 text-primary"></i> آخر تحديث: 1 يناير 2026
+            </div>
+
+            <section class="legal-section mb-5" id="p-sec1">
+              <h2><span class="num">1</span> مقدمة</h2>
+              <p>تلتزم أكاديمية الأصالة بحماية خصوصيتك وأمان بياناتك الشخصية. توضح سياسة الخصوصية هذه كيفية جمعنا للمعلومات واستخدامها وحمايتها عند استخدامك لمنصتنا.</p>
+            </section>
+
+            <section class="legal-section mb-5" id="p-sec2">
+              <h2><span class="num">2</span> المعلومات التي نجمعها</h2>
+              <p>نجمع أنواعاً مختلفة من المعلومات لتقديم خدماتنا وتحسينها:</p>
+              <ul>
+                <li><strong>بيانات الهوية:</strong> الاسم، عنوان البريد الإلكتروني، رقم الجوال، والمعلومات المهنية.</li>
+                <li><strong>بيانات المعاملات:</strong> تفاصيل الدفع وسجل الشراء (لا نخزن بيانات البطاقات الائتمانية الكاملة).</li>
+                <li><strong>بيانات الاستخدام:</strong> تتبع تقدمك في الدورات، الاختبارات المكتملة، والشهادات المحصلة.</li>
+              </ul>
+            </section>
+
+            <section class="legal-section mb-5" id="p-sec3">
+              <h2><span class="num">3</span> كيف نستخدم معلوماتك</h2>
+              <p>نستخدم المعلومات التي نجمعها للأغراض التالية:</p>
+              <ul>
+                <li>توفير وصيانة المنصة وتحسين خدماتنا.</li>
+                <li>معالجة المدفوعات وإصدار الفواتير.</li>
+                <li>تتبع تقدمك الأكاديمي وإصدار الشهادات المعتمدة.</li>
+                <li>الرد على استفساراتك وطلبات الدعم الفني.</li>
+              </ul>
+            </section>
+
+            <section class="legal-section mb-5" id="p-sec4">
+              <h2><span class="num">4</span> مشاركة المعلومات مع الغير</h2>
+              <p>نحن لا نبيع أو نتاجر بمعلوماتك الشخصية. قد نشارك بياناتك في الحالات التالية فقط مع مزودي الخدمات الموثوقين الملتزمين بالسرية التامة، أو امتثالاً للالتزامات القانونية والقضائية.</p>
+            </section>
+
+            <section class="legal-section mb-5" id="p-sec5">
+              <h2><span class="num">5</span> أمان البيانات</h2>
+              <p>نستخدم إجراءات أمنية صارمة لحماية بياناتك تشمل تشفير SSL، جدران الحماية، والوصول المقيد للبيانات داخل مؤسستنا.</p>
+            </section>
+
+            <section class="legal-section mb-0" id="p-sec6">
+              <h2><span class="num">6</span> حقوقك والوصول إلى البيانات</h2>
+              <p>يحق لك في أي وقت الوصول إلى بياناتك الشخصية المخزنة لدينا، تصحيحها، أو طلب حذف حسابك بمراسلتنا على <strong>privacy@asala-academy.com</strong></p>
+            </section>
+          </div>
+        }
+
+      </main>
+
+    </div>
+  </div>
+</section>

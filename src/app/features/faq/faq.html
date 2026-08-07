@@ -1,0 +1,143 @@
+<!-- Support Hero -->
+<section class="support-hero text-center">
+  <div class="container">
+    <span class="section-eyebrow mb-2">مركز المساعدة والدعم</span>
+    <h1>كيف يمكننا مساعدتك اليوم؟</h1>
+    <p class="section-subtitle mx-auto">
+      ابحث في إجابات الأسئلة الشائعة، أو تصفح الأقسام بالأسفل، وإذا لم تجد إجابة يمكنك فتح تذكرة دعم مباشرة.
+    </p>
+
+    <!-- Search Box -->
+    <div class="search-box mx-auto mt-4">
+      <i class="fas fa-search search-icon"></i>
+      <input type="text" 
+             class="form-control search-input" 
+             placeholder="ابحث عن سؤالك هنا (مثال: شهادات، طرق الدفع...)"
+             [value]="searchQuery()"
+             (input)="searchQuery.set($any($event.target).value)">
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Accordion Layout Section -->
+<section class="section-pad">
+  <div class="container">
+    <div class="faq-layout">
+
+      <!-- Category Sidebar -->
+      <aside class="faq-categories">
+        @for (cat of categories; track cat.id) {
+          <button type="button" 
+                  class="cat-btn" 
+                  [class.active]="activeCategory() === cat.id"
+                  (click)="setCategory(cat.id)">
+            <i [class]="cat.icon"></i>
+            <span>{{ cat.label }}</span>
+          </button>
+        }
+      </aside>
+
+      <!-- Accordion List -->
+      <div class="faq-list">
+        @for (item of filteredFaqs; track item.id) {
+          <div class="faq-item" [class.active]="isExpanded(item.id)">
+            <div class="faq-header" 
+                 (click)="toggleFaq(item.id)" 
+                 (keydown.enter)="toggleFaq(item.id)"
+                 (keydown.space)="toggleFaq(item.id); $event.preventDefault()"
+                 tabindex="0" 
+                 role="button" 
+                 [attr.aria-expanded]="isExpanded(item.id)"
+                 [attr.aria-controls]="'answer-' + item.id">
+              <h4>{{ item.question }}</h4>
+              <div class="faq-icon"><i class="fas fa-chevron-down"></i></div>
+            </div>
+            <div [id]="'answer-' + item.id" 
+                 class="faq-body" 
+                 role="region" 
+                 [attr.aria-hidden]="!isExpanded(item.id)">
+              <p>{{ item.answer }}</p>
+            </div>
+          </div>
+        } @empty {
+          <div class="text-center py-5">
+            <i class="fas fa-question-circle text-muted fs-1 mb-3"></i>
+            <h3>لم نجد نتائج مطابقة لبحثك</h3>
+            <p class="text-muted">حاول تغيير كلمة البحث أو فتح تذكرة دعم بالأسفل.</p>
+          </div>
+        }
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Support Ticket Form Section -->
+<section class="support-section section-pad pattern-bg">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-eyebrow">لم تجد إجابة؟</span>
+      <h2 class="section-title">افتح تذكرة دعم مباشرة</h2>
+      <p class="section-subtitle">فريق الدعم الفني جاهز لمساعدتك وحل أي مشكلة تواجهك في أسرع وقت.</p>
+    </div>
+
+    <div class="support-card p-4 rounded-4 shadow-sm bg-white border">
+      <form (submit)="onTicketSubmit($event)">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">الاسم الكامل</label>
+            <input type="text" class="form-control-custom" placeholder="اكتب اسمك" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">البريد الإلكتروني</label>
+            <input type="email" class="form-control-custom" placeholder="example@email.com" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">نوع المشكلة</label>
+            <select class="form-control-custom" required>
+              <option value="">اختر النوع</option>
+              <option>مشكلة تقنية (تشغيل الفيديو)</option>
+              <option>استفسار عن الدورات</option>
+              <option>مشكلة في الدفع أو الفواتير</option>
+              <option>مشكلة في الحساب أو الشهادات</option>
+              <option>أخرى</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">الأولوية</label>
+            <div class="priority-group d-flex gap-2">
+              <button type="button" class="priority-btn" [class.active]="activePriority() === 'low'" (click)="setPriority('low')">منخفضة</button>
+              <button type="button" class="priority-btn" [class.active]="activePriority() === 'medium'" (click)="setPriority('medium')">متوسطة</button>
+              <button type="button" class="priority-btn" [class.active]="activePriority() === 'high'" (click)="setPriority('high')">عاجلة</button>
+            </div>
+          </div>
+          <div class="col-12">
+            <label class="form-label">موضوع التذكرة</label>
+            <input type="text" class="form-control-custom" placeholder="عنوان مختصر للمشكلة" required>
+          </div>
+          <div class="col-12">
+            <label class="form-label">تفاصيل المشكلة</label>
+            <textarea class="form-control-custom" rows="4" placeholder="اكتب وصفاً تفصيلياً للمشكلة..." required></textarea>
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary-custom btn-lg w-100 mt-2" [disabled]="isSubmittingTicket()">
+              @if (isSubmittingTicket()) {
+                <span><i class="fas fa-spinner fa-spin ms-2"></i> جاري إرسال التذكرة...</span>
+              } @else {
+                <span><i class="fas fa-paper-plane ms-2"></i> إرسال التذكرة</span>
+              }
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Toast Notification -->
+@if (showTicketToast()) {
+  <div class="toast-notif show">
+    <i class="fas fa-check-circle text-success fs-4"></i>
+    <span>تم إرسال التذكرة بنجاح! سنقوم بالرد عليك عبر البريد.</span>
+  </div>
+}

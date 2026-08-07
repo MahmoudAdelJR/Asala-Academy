@@ -1,0 +1,231 @@
+<div class="auth-wrapper">
+  
+  <!-- Visual Branding Side (Left / Right depending on RTL) -->
+  <div class="auth-visual d-none d-lg-flex flex-column justify-content-between p-5 text-white">
+    <div class="brand d-flex align-items-center gap-3">
+      <div class="brand-logo bg-white text-primary rounded-3 d-flex align-items-center justify-content-center fw-bold fs-4" style="width: 44px; height: 44px;">
+        أ
+      </div>
+      <div>
+        <h2 class="brand-title text-white font-serif fs-4 mb-0 fw-bold">أكاديمية الأصالة</h2>
+        <span class="brand-tagline text-white-50 extra-small">منصة التدريب المهني الأولى</span>
+      </div>
+    </div>
+
+    <div class="visual-body my-auto py-5">
+      <span class="badge bg-white-20 text-white mb-3 px-3 py-2 rounded-pill">انضم إلى 12,000+ متدرب</span>
+      <h1 class="font-serif display-5 fw-bold leading-tight mb-4">انطلق في رحلة التعلم والتطور المهني</h1>
+      <p class="text-white-80 lead fs-6 leading-relaxed">
+        سجل دخولك الآن للوصول إلى كافة دوراتك التدريبية، متابعة تقدمك الأكاديمي، والحصول على شهاداتك المعتمدة.
+      </p>
+    </div>
+
+    <div class="visual-footer text-white-50 small">
+      © 2026 أكاديمية الأصالة للتدريب. جميع الحقوق محفوظة.
+    </div>
+  </div>
+
+  <!-- Form Side -->
+  <div class="auth-form-side p-4 p-md-5 d-flex align-items-center justify-content-center bg-white">
+    <div class="auth-box w-100" style="max-width: 440px;">
+      
+      <!-- Back Home Header Link -->
+      <div class="mb-4">
+        <a routerLink="/" class="text-muted text-decoration-none small">
+          <i class="fas fa-arrow-right ms-1"></i> العودة للرئيسية
+        </a>
+      </div>
+
+      <!-- Login View -->
+      @if (currentView() === 'login') {
+        <div class="view-panel">
+          <h2 class="font-serif fs-2 fw-bold text-primary-dark mb-1">مرحباً بعودتك!</h2>
+          <p class="text-muted small mb-4">أدخل بيانات حسابك للمتابعة إلى المنصة</p>
+
+          <form [formGroup]="loginForm" (ngSubmit)="onLoginSubmit()" novalidate>
+            <div class="mb-3">
+              <label class="form-label fw-bold" for="loginEmail">البريد الإلكتروني <span class="text-danger">*</span></label>
+              <div class="input-group-custom">
+                <i class="fas fa-envelope input-icon"></i>
+                <input id="loginEmail" type="email" formControlName="email" class="form-control-custom" [class.is-invalid]="isLoginFieldInvalid('email')" placeholder="example@email.com">
+              </div>
+              @if (isLoginFieldInvalid('email')) {
+                <div class="invalid-feedback d-block">يرجى إدخال بريد إلكتروني صحيح.</div>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold" for="loginPassword">كلمة المرور <span class="text-danger">*</span></label>
+              <div class="input-group-custom position-relative">
+                <i class="fas fa-lock input-icon"></i>
+                <input id="loginPassword" [type]="showPassword() ? 'text' : 'password'" formControlName="password" class="form-control-custom" [class.is-invalid]="isLoginFieldInvalid('password')" placeholder="********">
+                <button type="button" class="btn-toggle-pass" (click)="togglePasswordVisibility()" aria-label="عرض/إخفاء كلمة المرور">
+                  <i [class]="showPassword() ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+                </button>
+              </div>
+              @if (isLoginFieldInvalid('password')) {
+                <div class="invalid-feedback d-block">كلمة المرور مطلوبة (6 أحرف على الأقل).</div>
+              }
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div class="form-check">
+                <input id="rememberMe" type="checkbox" formControlName="rememberMe" class="form-check-input">
+                <label for="rememberMe" class="form-check-label small text-muted">تذكرني</label>
+              </div>
+              <a href="#" class="text-primary small fw-bold text-decoration-none" (click)="setView('forgot'); $event.preventDefault()">نسيت كلمة المرور؟</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary-custom btn-lg w-100 mb-4" [disabled]="isSubmitting()">
+              @if (isSubmitting()) {
+                <span><i class="fas fa-spinner fa-spin ms-2"></i> جاري تسجيل الدخول...</span>
+              } @else {
+                <span>تسجيل الدخول <i class="fas fa-arrow-left ms-2"></i></span>
+              }
+            </button>
+          </form>
+
+          <div class="divider text-center text-muted small my-3 position-relative">
+            <span class="bg-white px-3 position-relative z-1">أو سجل الدخول بـ</span>
+          </div>
+
+          <div class="row g-2 mb-4">
+            <div class="col-6">
+              <button class="btn btn-outline-secondary w-100 text-dark btn-sm rounded-3">
+                <i class="fab fa-google text-danger ms-1"></i> جوجل
+              </button>
+            </div>
+            <div class="col-6">
+              <button class="btn btn-outline-secondary w-100 text-dark btn-sm rounded-3">
+                <i class="fab fa-linkedin-in text-primary ms-1"></i> لينكدإن
+              </button>
+            </div>
+          </div>
+
+          <div class="text-center small text-muted">
+            ليس لديك حساب؟ <a href="#" class="text-primary fw-bold text-decoration-none" (click)="setView('register'); $event.preventDefault()">إنشاء حساب جديد</a>
+          </div>
+        </div>
+      }
+
+      <!-- Register View -->
+      @if (currentView() === 'register') {
+        <div class="view-panel">
+          <h2 class="font-serif fs-2 fw-bold text-primary-dark mb-1">حساب جديد</h2>
+          <p class="text-muted small mb-4">انضم إلى مجتمع أكاديمية الأصالة في خطوات بسيطة</p>
+
+          <form [formGroup]="registerForm" (ngSubmit)="onRegisterSubmit()" novalidate>
+            <div class="mb-3">
+              <label class="form-label fw-bold" for="regName">الاسم الكامل <span class="text-danger">*</span></label>
+              <div class="input-group-custom">
+                <i class="fas fa-user input-icon"></i>
+                <input id="regName" type="text" formControlName="fullName" class="form-control-custom" [class.is-invalid]="isRegisterFieldInvalid('fullName')" placeholder="اكتب اسمك الكامل">
+              </div>
+              @if (isRegisterFieldInvalid('fullName')) {
+                <div class="invalid-feedback d-block">يرجى إدخال اسمك الكامل.</div>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold" for="regEmail">البريد الإلكتروني <span class="text-danger">*</span></label>
+              <div class="input-group-custom">
+                <i class="fas fa-envelope input-icon"></i>
+                <input id="regEmail" type="email" formControlName="email" class="form-control-custom" [class.is-invalid]="isRegisterFieldInvalid('email')" placeholder="example@email.com">
+              </div>
+              @if (isRegisterFieldInvalid('email')) {
+                <div class="invalid-feedback d-block">يرجى إدخال بريد إلكتروني صحيح.</div>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold" for="regPhone">رقم الجوال <span class="text-danger">*</span></label>
+              <div class="input-group-custom">
+                <i class="fas fa-phone input-icon"></i>
+                <input id="regPhone" type="tel" formControlName="phone" class="form-control-custom" [class.is-invalid]="isRegisterFieldInvalid('phone')" placeholder="05xxxxxxxx">
+              </div>
+              @if (isRegisterFieldInvalid('phone')) {
+                <div class="invalid-feedback d-block">يرجى إدخال رقم جوال صحيح.</div>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold" for="regPassword">كلمة المرور <span class="text-danger">*</span></label>
+              <div class="input-group-custom position-relative">
+                <i class="fas fa-lock input-icon"></i>
+                <input id="regPassword" [type]="showPassword() ? 'text' : 'password'" formControlName="password" class="form-control-custom" [class.is-invalid]="isRegisterFieldInvalid('password')" placeholder="********">
+                <button type="button" class="btn-toggle-pass" (click)="togglePasswordVisibility()" aria-label="عرض/إخفاء كلمة المرور">
+                  <i [class]="showPassword() ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+                </button>
+              </div>
+              @if (isRegisterFieldInvalid('password')) {
+                <div class="invalid-feedback d-block">كلمة المرور مطلوبة (6 أحرف على الأقل).</div>
+              }
+            </div>
+
+            <div class="form-check mb-4">
+              <input id="termsAcc" type="checkbox" formControlName="termsAccepted" class="form-check-input" [class.is-invalid]="isRegisterFieldInvalid('termsAccepted')">
+              <label for="termsAcc" class="form-check-label small text-muted">
+                أوافق على <a routerLink="/terms" target="_blank" class="text-primary">الشروط والأحكام</a> و <a routerLink="/terms" target="_blank" class="text-primary">سياسة الخصوصية</a>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary-custom btn-lg w-100 mb-4" [disabled]="isSubmitting()">
+              @if (isSubmitting()) {
+                <span><i class="fas fa-spinner fa-spin ms-2"></i> جاري إنشاء الحساب...</span>
+              } @else {
+                <span>إنشاء الحساب الآن <i class="fas fa-arrow-left ms-2"></i></span>
+              }
+            </button>
+          </form>
+
+          <div class="text-center small text-muted">
+            لديك حساب بالفعل؟ <a href="#" class="text-primary fw-bold text-decoration-none" (click)="setView('login'); $event.preventDefault()">تسجيل الدخول</a>
+          </div>
+        </div>
+      }
+
+      <!-- Forgot Password View -->
+      @if (currentView() === 'forgot') {
+        <div class="view-panel">
+          <h2 class="font-serif fs-2 fw-bold text-primary-dark mb-1">نسيت كلمة المرور؟</h2>
+          <p class="text-muted small mb-4">أدخل بريدك الإلكتروني وسيتم إرسال رابط لإعادة تعيين كلمة المرور.</p>
+
+          <form [formGroup]="forgotForm" (ngSubmit)="onForgotSubmit()" novalidate>
+            <div class="mb-4">
+              <label class="form-label fw-bold" for="forgotEmail">البريد الإلكتروني <span class="text-danger">*</span></label>
+              <div class="input-group-custom">
+                <i class="fas fa-envelope input-icon"></i>
+                <input id="forgotEmail" type="email" formControlName="email" class="form-control-custom" [class.is-invalid]="isForgotFieldInvalid('email')" placeholder="example@email.com">
+              </div>
+              @if (isForgotFieldInvalid('email')) {
+                <div class="invalid-feedback d-block">يرجى إدخال بريد إلكتروني صحيح.</div>
+              }
+            </div>
+
+            <button type="submit" class="btn btn-primary-custom btn-lg w-100 mb-4" [disabled]="isSubmitting()">
+              @if (isSubmitting()) {
+                <span><i class="fas fa-spinner fa-spin ms-2"></i> جاري الإرسال...</span>
+              } @else {
+                <span>إرسال رابط التعيين <i class="fas fa-paper-plane ms-2"></i></span>
+              }
+            </button>
+          </form>
+
+          <div class="text-center small text-muted">
+            تذكرت كلمة المرور؟ <a href="#" class="text-primary fw-bold text-decoration-none" (click)="setView('login'); $event.preventDefault()">العودة لتسجيل الدخول</a>
+          </div>
+        </div>
+      }
+
+    </div>
+  </div>
+
+</div>
+
+<!-- Toast -->
+@if (showSuccessToast()) {
+  <div class="toast-notif show">
+    <i class="fas fa-check-circle text-success fs-4"></i>
+    <span>{{ toastMessage() }}</span>
+  </div>
+}

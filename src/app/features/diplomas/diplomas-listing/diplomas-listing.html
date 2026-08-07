@@ -1,0 +1,84 @@
+<!-- Page Header -->
+<section class="page-header text-center">
+  <div class="container">
+    <span class="section-eyebrow mb-2">الدبلومات المهنية</span>
+    <h1>برامج الدبلومات المعترف بها</h1>
+    <p class="section-subtitle mx-auto">
+      برامج تدريبية متكاملة مصممة لتأهيلك لسوق العمل بأعلى المعايير. احصل على شهادة معتمدة تفتح لك آفاقاً مهنية واسعة.
+    </p>
+  </div>
+</section>
+
+<!-- Content Section -->
+<section class="section-pad">
+  <div class="container">
+
+    <!-- Category Filter Pills -->
+    <div class="filter-bar mb-4 text-center">
+      <div class="d-flex gap-2 flex-wrap justify-content-center">
+        @for (cat of categories; track cat.id) {
+          <button type="button" 
+                  class="filter-btn" 
+                  [class.active]="selectedCategory() === cat.id"
+                  (click)="setCategory(cat.id)">
+            {{ cat.label }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Diplomas Grid -->
+    <div class="row g-4">
+      @for (diploma of filteredDiplomas; track diploma.id) {
+        <div class="col-lg-6">
+          <div class="diploma-card card-hover-effect h-100 p-0 rounded-4 overflow-hidden bg-white border shadow-sm">
+            <div class="row g-0 h-100">
+              <div class="col-md-5">
+                <div class="dc-image position-relative h-100 min-height-220">
+                  <img [src]="diploma.image" [alt]="diploma.title" class="w-100 h-100" style="object-fit: cover;">
+                  @if (diploma.badge) {
+                    <span class="badge bg-danger position-absolute top-0 start-0 m-3 px-3 py-2 rounded-pill">{{ diploma.badge }}</span>
+                  }
+                </div>
+              </div>
+              <div class="col-md-7">
+                <div class="dc-content p-4 d-flex flex-column justify-content-between h-100">
+                  <div>
+                    <div class="d-flex align-items-center gap-3 mb-2 text-muted small">
+                      <span><i class="fas fa-clock text-primary ms-1"></i> {{ diploma.duration }}</span>
+                      <span><i class="fas fa-signal text-primary ms-1"></i> {{ diploma.level }}</span>
+                      <span><i class="fas fa-users text-primary ms-1"></i> {{ diploma.studentsCount }} طالب</span>
+                    </div>
+
+                    <h3 class="dc-title fs-5 fw-bold mb-2">
+                      <a [routerLink]="['/diplomas', diploma.id]" class="text-primary-dark text-decoration-none">{{ diploma.title }}</a>
+                    </h3>
+                    <p class="dc-desc text-muted small leading-relaxed mb-3">{{ diploma.description }}</p>
+                  </div>
+
+                  <div class="dc-footer d-flex align-items-center justify-content-between pt-3 border-top">
+                    <div class="dc-price">
+                      <span class="fw-bold text-primary fs-5">{{ diploma.price }}</span>
+                      <span class="text-muted extra-small ms-1">/ شامل</span>
+                    </div>
+                    <a [routerLink]="['/diplomas', diploma.id]" class="btn btn-primary-custom btn-sm">
+                      التفاصيل <i class="fas fa-arrow-left ms-1"></i>
+                    </a>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <div class="col-12 text-center py-5">
+          <i class="fas fa-award text-muted fs-1 mb-3"></i>
+          <h3>لا توجد دبلومات بهذا الفلتر</h3>
+          <p class="text-muted">اختر تصنيفاً آخر لمشاهدة الدبلومات.</p>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>

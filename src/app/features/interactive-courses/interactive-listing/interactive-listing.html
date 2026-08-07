@@ -1,0 +1,91 @@
+<!-- Page Header -->
+<section class="page-header text-center">
+  <div class="container">
+    <span class="section-eyebrow mb-2">جلسات حية ومباشرة</span>
+    <h1>الدورات والورش التفاعلية</h1>
+    <p class="section-subtitle mx-auto">
+      انضم إلى جلسات تدريبية حية ومباشرة مع نخبة من المدربين. تفاعل، ناقش، وطبق ما تتعلمه في وقت واحد عبر الإنترنت أو في مقر الأكاديمية.
+    </p>
+  </div>
+</section>
+
+<!-- Content Section -->
+<section class="section-pad">
+  <div class="container">
+
+    <!-- Category Filter Pills -->
+    <div class="filter-bar mb-4 text-center">
+      <div class="d-flex gap-2 flex-wrap justify-content-center">
+        @for (cat of categories; track cat.id) {
+          <button type="button" 
+                  class="filter-btn" 
+                  [class.active]="selectedCategory() === cat.id"
+                  (click)="setCategory(cat.id)">
+            <span class="dot ms-1"></span> {{ cat.label }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Workshops Grid -->
+    <div class="row g-4">
+      @for (w of filteredWorkshops; track w.id) {
+        <div class="col-lg-4 col-md-6">
+          <div class="ic-card card-hover-effect h-100 p-4 rounded-4 bg-white border shadow-sm d-flex flex-column justify-content-between">
+            <div>
+              <!-- Header Strip -->
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="badge" [class.bg-danger]="w.category === 'live'" [class.bg-primary]="w.category === 'offline'">
+                  <i class="fas fa-circle ms-1 fs-6 align-middle"></i> {{ w.formatLabel }}
+                </span>
+                <span class="badge bg-warning-subtle text-dark border extra-small">
+                  متبقي <strong>{{ w.seatsLeft }} مقاعد</strong>
+                </span>
+              </div>
+
+              <!-- Date Box & Text -->
+              <div class="d-flex align-items-center gap-3 mb-3 p-3 bg-light rounded-3">
+                <div class="date-box text-center bg-white p-2 rounded-3 border min-width-60 shadow-sm">
+                  <div class="fs-4 fw-bold text-primary leading-none">{{ w.day }}</div>
+                  <div class="extra-small text-muted">{{ w.month }}</div>
+                </div>
+                <div>
+                  <strong class="d-block small text-primary-dark mb-1">{{ w.fullDate }}</strong>
+                  <span class="extra-small text-muted"><i class="far fa-clock ms-1"></i> {{ w.time }}</span>
+                </div>
+              </div>
+
+              <h3 class="ic-title fs-5 fw-bold mb-3">
+                <a [routerLink]="['/interactive-courses', w.id]" class="text-primary-dark text-decoration-none">{{ w.title }}</a>
+              </h3>
+            </div>
+
+            <div>
+              <div class="d-flex align-items-center gap-2 mb-3 pt-2 border-top">
+                <div class="avatar-circle-sm bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold small" style="width: 30px; height: 30px;">
+                  {{ w.instructorAvatarLetter }}
+                </div>
+                <span class="small text-muted">{{ w.instructor }}</span>
+              </div>
+
+              <div class="d-flex align-items-center justify-content-between pt-2">
+                <span class="fw-bold text-primary fs-5">{{ w.price }}</span>
+                <a [routerLink]="['/interactive-courses', w.id]" class="btn btn-outline-primary btn-sm rounded-pill">
+                  سجل الآن <i class="fas fa-arrow-left ms-1"></i>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      } @empty {
+        <div class="col-12 text-center py-5">
+          <i class="fas fa-video text-muted fs-1 mb-3"></i>
+          <h3>لا توجد ورش تفاعلية بهذا الفلتر</h3>
+          <p class="text-muted">اختر تصنيفاً آخر لمشاهدة الورش المتاحة.</p>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>

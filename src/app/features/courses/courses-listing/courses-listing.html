@@ -1,0 +1,94 @@
+<!-- Page Header -->
+<section class="page-header text-center">
+  <div class="container">
+    <span class="section-eyebrow mb-2">الدورات التدريبية</span>
+    <h1>طوّر مهاراتك مع برامجنا المعتمدة</h1>
+    <p class="section-subtitle mx-auto">
+      اختر من بين مجموعة واسعة من الدورات التدريبية المبتكرة المصممة خصيصاً لتلبية متطلبات سوق العمل المعاصر.
+    </p>
+
+    <!-- Search Input -->
+    <div class="search-box mx-auto mt-4">
+      <i class="fas fa-search search-icon"></i>
+      <input type="text" 
+             class="form-control search-input" 
+             placeholder="ابحث عن دورة تدريبية أو تخصص..."
+             [value]="searchQuery()"
+             (input)="searchQuery.set($any($event.target).value)">
+    </div>
+  </div>
+</section>
+
+<!-- Main Course Catalog Section -->
+<section class="section-pad">
+  <div class="container">
+    
+    <!-- Filter Pills Bar -->
+    <div class="filter-bar mb-4">
+      <div class="d-flex gap-2 flex-wrap justify-content-center">
+        @for (cat of categories; track cat.id) {
+          <button type="button" 
+                  class="filter-btn" 
+                  [class.active]="selectedCategory() === cat.id"
+                  (click)="setCategory(cat.id)">
+            {{ cat.label }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Courses Grid -->
+    <div class="row g-4">
+      @for (course of filteredCourses; track course.id) {
+        <div class="col-lg-4 col-md-6">
+          <div class="course-card card-hover-effect h-100">
+            <div class="cc-image">
+              <img [src]="course.image" [alt]="course.title">
+              <span class="cc-cat">{{ course.categoryLabel }}</span>
+            </div>
+
+            <div class="cc-content d-flex flex-column justify-content-between">
+              <div>
+                <div class="cc-meta d-flex align-items-center gap-3 mb-2 text-muted small">
+                  <span><i class="fas fa-play-circle text-primary ms-1"></i> {{ course.lessons }} درس</span>
+                  <span><i class="fas fa-clock text-primary ms-1"></i> {{ course.hours }} ساعات</span>
+                  <div class="ms-auto text-warning fw-bold">
+                    <i class="fas fa-star ms-1"></i> {{ course.rating }} <span class="text-muted fw-normal">({{ course.reviewsCount }})</span>
+                  </div>
+                </div>
+
+                <h3 class="cc-title mb-3">
+                  <a [routerLink]="['/courses', course.id]">{{ course.title }}</a>
+                </h3>
+              </div>
+
+              <div>
+                <div class="cc-instructor d-flex align-items-center gap-2 mb-3 pt-2 border-top">
+                  <div class="avatar-circle-sm bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold small" style="width: 28px; height: 28px;">
+                    {{ course.instructorAvatarLetter }}
+                  </div>
+                  <span class="small text-muted">{{ course.instructor }}</span>
+                </div>
+
+                <div class="cc-footer d-flex align-items-center justify-content-between pt-2">
+                  <span class="cc-price fw-bold text-primary fs-5">{{ course.price }}</span>
+                  <a [routerLink]="['/courses', course.id]" class="btn btn-outline-primary btn-sm rounded-pill">
+                    التفاصيل <i class="fas fa-arrow-left ms-1"></i>
+                  </a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <div class="col-12 text-center py-5">
+          <i class="fas fa-graduation-cap text-muted fs-1 mb-3"></i>
+          <h3>لم نجد دورات تدريبية مطابقة</h3>
+          <p class="text-muted">جرب البحث بكلمات أخرى أو تغيير الفلتر.</p>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>

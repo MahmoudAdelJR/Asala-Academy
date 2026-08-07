@@ -1,0 +1,166 @@
+<!-- About Hero -->
+<section class="about-hero">
+  <div class="hero-shape"></div>
+  <div class="container">
+    <div class="hero-content">
+      <span class="hero-eyebrow">من نحن</span>
+      <h1 class="hero-title">نبني المستقبل<br><span>بالعلم والتدريب</span></h1>
+      <p class="hero-desc">
+        أكاديمية الأصالة رائدة في تقديم برامج التدريب المهني وتعليم اللغة العربية. منذ تأسيسنا، ونحن نحتفي بثقة الآلاف من المتدربين الذين اختاروا أن يكونوا جزءاً من رحلتنا نحو التميز.
+      </p>
+      <a href="#story" class="btn btn-primary-custom btn-lg mt-3">
+        <span>اكتشف قصتنا <i class="fas fa-arrow-left ms-2"></i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Bar -->
+<div class="container">
+  <div class="stats-bar">
+    <div class="stat-item">
+      <h2>+10</h2>
+      <p>سنوات من الخبرة</p>
+    </div>
+    <div class="stat-item">
+      <h2>+12,000</h2>
+      <p>متدرب ومتدربة</p>
+    </div>
+    <div class="stat-item">
+      <h2>+50</h2>
+      <p>برنامج تدريبي</p>
+    </div>
+    <div class="stat-item">
+      <h2>+85</h2>
+      <p>شريك نجاح</p>
+    </div>
+  </div>
+</div>
+
+<!-- Story Section -->
+<section class="story-section section-pad" id="story">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="story-image-wrap">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80" alt="مبنى الأكاديمية" class="story-img">
+          <div class="story-exp-badge">
+            <h3>+10</h3>
+            <p>سنوات من التميّز</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <span class="section-eyebrow">قصتنا</span>
+        <h2 class="section-title mb-4">رحلة من الإبداع والتطوير المستمر</h2>
+        <p class="text-muted-custom mb-3" style="line-height: 1.8;">
+          تأسست أكاديمية الأصالة عام 2014 برؤية واضحة: أن تكون المنصة الأولى للتدريب المهني وتعليم اللغة العربية في المنطقة. انطلقنا بفصل واحد وعدد محدود من المتدربين، واليوم نفخر بأننا أصبحنا مؤسسة تعليمية رائدة تخدم آلاف المتدربين سنوياً.
+        </p>
+        <p class="text-muted-custom" style="line-height: 1.8;">
+          على مدار عقد من الزمان، قمنا بتطوير مناهجنا وتحديث مرافقنا لمواكبة أحدث المعايير العالمية. نمتلك اليوم مبنى حديثاً مجهزاً بأحدث التقنيات، وفريقاً من نخبة المدربين المعتمدين دولياً، مما يجعلنا الخيار الأول للأفراد والمؤسسات الباحثة عن الجودة والتميز.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Vision & Mission -->
+<section class="vm-section section-pad pattern-bg">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="vm-card">
+          <div class="vm-icon"><i class="fas fa-eye"></i></div>
+          <h3>رؤيتنا</h3>
+          <p>أن نكون الأكاديمية الرائدة والمفضلة في المنطقة في مجال التدريب المهني وتعليم اللغة العربية، وأن نسهم في بناء جيل من الكفاءات القادرة على قيادة التغيير الإيجابي في مجتمعاتهم.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="vm-card">
+          <div class="vm-icon"><i class="fas fa-bullseye"></i></div>
+          <h3>رسالتنا</h3>
+          <p>تقديم برامج تدريبية مبتكرة وعالية الجودة تلبي احتياجات سوق العمل المتغير، من خلال بيئة تعليمية محفزة، وكادر تدريبي متميز، ومناهج معتمدة تدمج بين الأصالة والمعاصرة.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Core Values -->
+<section class="values-section section-pad">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-eyebrow">قيمنا الجوهرية</span>
+      <h2 class="section-title">المبادئ التي توجّهنا</h2>
+    </div>
+    <div class="row g-4">
+      @for (val of values; track val.title) {
+        <div class="col-lg-3 col-md-6">
+          <div class="value-card card-hover-effect">
+            <div class="value-icon"><i [class]="val.icon"></i></div>
+            <h4>{{ val.title }}</h4>
+            <p>{{ val.description }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Team Section -->
+<section class="team-section section-pad pattern-bg">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-eyebrow">فريق العمل</span>
+      <h2 class="section-title">قادة التغيير في الأكاديمية</h2>
+    </div>
+    <div class="row g-4">
+      @for (member of team; track member.name) {
+        <div class="col-lg-3 col-md-6">
+          <div class="team-card card-hover-effect">
+            <img [src]="member.image" class="team-img" [alt]="member.name">
+            <div class="team-info">
+              <h4>{{ member.name }}</h4>
+              <span class="team-role">{{ member.role }}</span>
+              <div class="team-social">
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Facilities Gallery -->
+<section class="facilities-section section-pad">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-eyebrow">مرافقنا</span>
+      <h2 class="section-title">بيئة تعليمية متكاملة</h2>
+    </div>
+    <div class="facilities-grid">
+      @for (facility of facilities; track facility.title) {
+        <div class="facility-item" [class.large]="facility.isLarge">
+          <img [src]="facility.image" [alt]="facility.title">
+          <div class="facility-label">{{ facility.title }}</div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section section-pad">
+  <div class="container">
+    <div class="cta-box text-center">
+      <h2>ابدأ رحلتك نحو التميز اليوم</h2>
+      <p>انضم إلى آلاف المتدربين الذين غيروا مساراتهم المهنية مع أكاديمية الأصالة.</p>
+      <a routerLink="/courses" class="btn btn-light-custom btn-lg mt-3">
+        <span>تصفح البرامج التدريبية <i class="fas fa-arrow-left ms-2"></i></span>
+      </a>
+    </div>
+  </div>
+</section>

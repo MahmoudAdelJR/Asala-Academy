@@ -1,0 +1,102 @@
+<!-- Instructor Header -->
+<header class="instructor-header">
+  <div class="container">
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a routerLink="/">الرئيسية</a></li>
+        <li class="breadcrumb-item"><a routerLink="/instructors">المدربين</a></li>
+        <li class="breadcrumb-item active" aria-current="page">د. خالد العمري</li>
+      </ol>
+    </nav>
+
+    <div class="row align-items-center g-4">
+      <div class="col-md-3 text-center text-md-start">
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80" alt="د. خالد العمري" class="rounded-circle shadow-lg border border-3 border-white" width="160" height="160" style="object-fit: cover;">
+      </div>
+      <div class="col-md-9 text-center text-md-start">
+        <span class="badge bg-accent-custom mb-2">استشاري معتمد</span>
+        <h1 class="text-white font-serif fs-2 fw-bold mb-2">د. خالد العمري</h1>
+        <p class="text-white-50 fs-6 mb-3">استشاري التطوير الإداري والقيادي والمدير العام لأكاديمية الأصالة</p>
+
+        <div class="d-flex gap-4 flex-wrap justify-content-center justify-content-md-start text-white-50 small">
+          <span><i class="fas fa-star text-warning ms-1"></i> 4.9 تقييم عام (420 تقييم)</span>
+          <span>•</span>
+          <span><i class="fas fa-book-open text-accent ms-1"></i> 8 دورات تدريبية</span>
+          <span>•</span>
+          <span><i class="fas fa-user-graduate text-accent ms-1"></i> +3,400 متدرب</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Main Profile Section -->
+<section class="section-pad">
+  <div class="container">
+    
+    <!-- Profile Tabs -->
+    <div class="content-nav mb-4 border-bottom pb-2">
+      <button type="button" class="ip-tab" [class.active]="activeTab() === 'bio'" (click)="setTab('bio')">نبذة ومؤهلات</button>
+      <button type="button" class="ip-tab" [class.active]="activeTab() === 'courses'" (click)="setTab('courses')">الدورات المقدمة (8)</button>
+      <button type="button" class="ip-tab" [class.active]="activeTab() === 'reviews'" (click)="setTab('reviews')">آراء الطلاب</button>
+    </div>
+
+    <!-- Bio Panel -->
+    @if (activeTab() === 'bio') {
+      <div class="tab-panel mb-5">
+        <div class="p-4 p-md-5 bg-white rounded-4 border shadow-sm">
+          <h2 class="fs-4 fw-bold text-primary-dark mb-3">السيرة الذاتية</h2>
+          <p class="text-muted leading-relaxed mb-4">
+            يمتلك الدكتور خالد العمري خبرة تمتد لأكثر من 15 عاماً في مجالات التخطيط الاستراتيجي والتطوير المؤسسي وإعادة هيكلة الشركات. عمل كمستشار إداري للعديد من الهيئات والمؤسسات الكبرى في الخليج العربي.
+          </p>
+
+          <h3 class="fs-5 fw-bold text-primary-dark mb-3">المؤهلات العلمية والشهادات:</h3>
+          <ul class="text-muted leading-relaxed mb-4">
+            <li>دكتوراه في إدارة الأعمال والتخطيط الاستراتيجي - جامعة هارفارد (2015).</li>
+            <li>ماجستير الإدارة التنفيذية MBA - جامعة الملك فهد للبترول والمعادن.</li>
+            <li>مدرب معتمد في إدارة المشاريع الاحترافية PMP® من معهد PMI.</li>
+            <li>شهادة ممارس كايزن المعتمد في التطوير المستمر لبيئات العمل.</li>
+          </ul>
+        </div>
+      </div>
+    }
+
+    <!-- Courses Panel -->
+    @if (activeTab() === 'courses') {
+      <div class="tab-panel mb-5">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="course-card p-4 rounded-4 bg-white border shadow-sm card-hover-effect">
+              <span class="badge bg-light text-primary border mb-2">الإدارة والقيادة</span>
+              <h4 class="fs-5 fw-bold mb-2">
+                <a routerLink="/courses/1" class="text-primary-dark text-decoration-none">أساسيات إدارة المشاريع الاحترافية (PMP)</a>
+              </h4>
+              <p class="text-muted small mb-3">دورة شاملة لتعلم منهجيات إدارة المشاريع من التخطيط إلى التنفيذ.</p>
+              <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                <span class="fw-bold text-primary">490 ر.س</span>
+                <a routerLink="/courses/1" class="btn btn-outline-primary btn-sm rounded-pill">عرض الدورة</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- Reviews Panel -->
+    @if (activeTab() === 'reviews') {
+      <div class="tab-panel mb-5">
+        <div class="p-4 bg-white rounded-4 border shadow-sm">
+          <h3 class="fs-5 fw-bold text-primary-dark mb-3">تقييمات المتدربين للدكتور خالد</h3>
+          <div class="p-3 bg-light rounded-3 mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <strong class="small">ماجد العنزي</strong>
+              <div class="text-warning small"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            </div>
+            <p class="text-muted extra-small mb-0">أسلوب الدكتور خالد مبهر ومباشر، يربط بين النظرية والتطبيق الميداني بكل سهولة.</p>
+          </div>
+        </div>
+      </div>
+    }
+
+  </div>
+</section>
