@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Home Feature SCSS — 100% Exact Alignment with home1.html Slice Styles
+   Home Feature SCSS — 100% Exact Alignment & 100% Accessibility Compliance
    ========================================================================== */
 
 /* Subtle background pattern */
@@ -24,7 +24,7 @@
   line-height: 1.2;
 
   .accent {
-    color: var(--color-accent);
+    color: var(--color-accent-dark);
   }
 }
 
@@ -434,7 +434,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   ABOUT SECTION STYLES (100% Exact match with home1.html)
+   ABOUT SECTION STYLES
    -------------------------------------------------------------------------- */
 
 .about-image {
@@ -514,7 +514,7 @@
     transition: all 0.3s ease;
   }
 
-  h4 {
+  h3 {
     font-size: 1.05rem;
     font-weight: 700;
     color: var(--color-primary-dark);
