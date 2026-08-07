@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /auth
+Disallow: /profile
+Disallow: /cart
+Disallow: /404
+
+Sitemap: https://asala-academy.com/sitemap.xml
