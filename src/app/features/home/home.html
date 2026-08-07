@@ -1,32 +1,31 @@
 <!-- Hero Section -->
 <section class="hero" id="home">
-  <div class="hero-image"
-    style="background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1600&q=80')"></div>
+  <div class="hero-image"></div>
   <div class="hero-overlay"></div>
+  <div class="hero-pattern"></div>
 
   <div class="container hero-content">
-    <div class="row align-items-center g-5">
+    <div class="row">
       <div class="col-lg-9">
-        <div class="hero-badge mb-3">
-          <i class="fas fa-star ms-1"></i>
+        <div class="hero-badge">
+          <i class="fas fa-star"></i>
           <span>الأكثر موثوقية في مجال التدريب منذ 2014</span>
         </div>
 
-        <h1 class="hero-title text-white mb-4">
+        <h1 class="hero-title">
           نبني المستقبل<br><span class="accent">بالعلم والتدريب</span>
         </h1>
 
-        <p class="hero-subtitle mb-4">
-          أكاديمية الأصالة رائدة في تقديم برامج التدريب المهني واللغة العربية والتطوير المؤسسي، ونحتفي بثقة أكثر من
-          12,000 متدرب من جميع أنحاء الوطن العربي.
+        <p class="hero-subtitle">
+          أكاديمية الأصالة رائدة في تقديم برامج التدريب المهني واللغة العربية والتطوير المؤسسي، ونحتفي بثقة أكثر من 12,000 متدرب من جميع أنحاء الوطن العربي.
         </p>
 
-        <div class="d-flex gap-3 flex-wrap mb-5">
+        <div class="d-flex gap-3 flex-wrap">
           <a routerLink="/courses" class="btn btn-primary-custom btn-lg">
             <span>اكتشف برامجنا <i class="fas fa-arrow-left ms-2"></i></span>
           </a>
-          <a routerLink="/about" class="btn btn-outline-light-custom btn-lg">
-            <span>من نحن</span>
+          <a routerLink="/about" class="btn btn-outline-light-custom">
+            من نحن
           </a>
         </div>
 
@@ -55,51 +54,50 @@
 </section>
 
 <!-- Services Section -->
-<section class="section-pad" id="services">
+<section class="pattern-bg section-pad" id="services">
   <div class="container">
     <div class="text-center mb-5">
       <span class="section-eyebrow">خدماتنا</span>
       <h2 class="section-title">برامج تدريبية <span class="accent">شاملة ومتميزة</span></h2>
-      <p class="section-subtitle">نقدم حلولاً تدريبية شاملة تلبي احتياجات الأفراد والمؤسسات لتطوير المهارات وتحقيق
-        التميز</p>
+      <p class="section-subtitle">نقدم باقة متنوعة من البرامج التدريبية المصممة لتلبية احتياجات الأفراد والمؤسسات على يد نخبة من المدربين المعتمدين</p>
     </div>
 
     <div class="row g-4">
       @for (service of services; track service.title) {
-      <div class="col-lg-4 col-md-6">
-        <div class="service-card card-hover-effect">
-          <div class="service-icon">
-            <i [class]="service.icon"></i>
+        <div class="col-lg-4 col-md-6">
+          <div class="service-card">
+            <div class="service-icon">
+              <i [class]="service.icon"></i>
+            </div>
+            <h3>{{ service.title }}</h3>
+            <p>{{ service.description }}</p>
+            <a [routerLink]="service.link" class="service-link">
+              <span>اعرف المزيد</span>
+              <i class="fas fa-arrow-left"></i>
+            </a>
           </div>
-          <h3>{{ service.title }}</h3>
-          <p>{{ service.description }}</p>
-          <a [routerLink]="service.link" class="service-link">
-            <span>اقرأ المزيد</span>
-            <i class="fas fa-arrow-left ms-2"></i>
-          </a>
         </div>
-      </div>
       }
     </div>
   </div>
 </section>
 
-<!-- Stats Banner -->
+<!-- Stats Section -->
 <section class="stats-section section-pad text-center">
   <div class="container">
     <div class="row g-4">
       @for (stat of stats; track stat.label) {
-      <div class="col-lg-3 col-6">
-        <div class="stat-box">
-          <div class="stat-icon">
-            <i [class]="stat.icon"></i>
+        <div class="col-lg-3 col-6">
+          <div class="stat-box">
+            <div class="stat-icon">
+              <i [class]="stat.icon"></i>
+            </div>
+            <div class="stat-number">
+              {{ stat.number }}<span class="accent">+</span>
+            </div>
+            <div class="stat-text">{{ stat.label }}</div>
           </div>
-          <div class="stat-number">
-            {{ stat.number }}<span class="accent">+</span>
-          </div>
-          <div class="stat-text">{{ stat.label }}</div>
         </div>
-      </div>
       }
     </div>
   </div>
@@ -110,49 +108,46 @@
   <div class="container">
     <div class="row align-items-center g-5">
       <div class="col-lg-6">
-        <div class="about-img-card">
-          <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&q=80" alt="عن أكاديمية الأصالة"
-            width="800" height="420" loading="lazy">
-          <div class="experience-badge">
-            <div class="amiri fs-2 fw-bold text-accent">+10</div>
-            <div class="small">سنوات من الخبرة والتميز</div>
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=80" alt="مبنى الأكاديمية" width="900" height="480" loading="lazy">
+          <div class="about-badge">
+            <span class="big">10+</span>
+            سنوات من التميّز
           </div>
         </div>
       </div>
       <div class="col-lg-6">
         <span class="section-eyebrow">من نحن</span>
-        <h2 class="section-title">نبني قادة <span class="accent">المستقبل</span></h2>
-        <p class="text-muted leading-relaxed mb-4">
-          أكاديمية الأصالة هي مؤسسة تدريبية متميزة تسعى إلى تقديم حلول تعليمية وتدريبية مبتكرة تعزز من قدرات الأفراد
-          وتدعم تطلعات المؤسسات للوصول إلى أعلى مستويات الأداء والإنجاز.
+        <h2 class="section-title">وجهتك الأولى <span class="accent">للتدريب والتطوير</span></h2>
+        <p class="text-muted mb-4" style="line-height: 1.8;">
+          تأسست أكاديمية الأصالة عام 2014 لتكون منصة رائدة في تقديم برامج التدريب المهني وتعليم اللغة العربية. نمتلك مبنى حديثاً مجهزاً بأحدث التقنيات والمرافق التدريبية، وفريقاً من نخبة المدربين المعتمدين.
         </p>
-        <div class="row g-3 mb-4">
-          <div class="col-6">
-            <div class="d-flex align-items-center gap-2">
-              <i class="fas fa-check-circle text-primary"></i>
-              <span>مناهج معتمدة دولياً</span>
-            </div>
-          </div>
-          <div class="col-6">
-            <div class="d-flex align-items-center gap-2">
-              <i class="fas fa-check-circle text-primary"></i>
-              <span>مدربون معتمدون</span>
-            </div>
-          </div>
-          <div class="col-6">
-            <div class="d-flex align-items-center gap-2">
-              <i class="fas fa-check-circle text-primary"></i>
-              <span>بيئة تعلم تفاعلية</span>
-            </div>
-          </div>
-          <div class="col-6">
-            <div class="d-flex align-items-center gap-2">
-              <i class="fas fa-check-circle text-primary"></i>
-              <span>شهادات موثقة</span>
-            </div>
+
+        <div class="feature-item">
+          <div class="feature-check"><i class="fas fa-check"></i></div>
+          <div>
+            <h4>بنية تحتية متطورة</h4>
+            <p>قاعات تدريب مجهزة بأحدث التقنيات السمعية والبصرية</p>
           </div>
         </div>
-        <a routerLink="/about" class="btn btn-primary-custom">
+
+        <div class="feature-item">
+          <div class="feature-check"><i class="fas fa-check"></i></div>
+          <div>
+            <h4>نخبة من المدربين</h4>
+            <p>فريق تدريبي معتمد دولياً بخبرات تتجاوز 15 عاماً</p>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-check"><i class="fas fa-check"></i></div>
+          <div>
+            <h4>مناهج معتمدة</h4>
+            <p>برامج تدريبية معتمدة من جهات رسمية ومحلية</p>
+          </div>
+        </div>
+
+        <a routerLink="/about" class="btn btn-primary-custom mt-3">
           <span>اقرأ القصة الكاملة <i class="fas fa-arrow-left ms-2"></i></span>
         </a>
       </div>
@@ -170,11 +165,11 @@
     </div>
     <div class="row g-3">
       @for (partner of partners; track partner.name) {
-      <div class="col-lg-2 col-md-4 col-6">
-        <div class="partner-card">
-          <span class="partner-name">{{ partner.name }}</span>
+        <div class="col-lg-2 col-md-4 col-6">
+          <div class="partner-card">
+            <span class="partner-name">{{ partner.name }}</span>
+          </div>
         </div>
-      </div>
       }
     </div>
   </div>
@@ -188,8 +183,7 @@
         <span class="section-eyebrow" style="color: var(--color-accent-light);">شاهد القصة</span>
         <h2 class="section-title text-white">رحلة <span class="accent">نجاح</span> تستحق المشاهدة</h2>
         <p class="text-white-85 mb-4" style="line-height: 1.8;">
-          تعرف على قصة الأكاديمية ورحلتها نحو التميّز، واستمع لآراء المتدربين والشركاء حول تجربتهم معنا في هذا الفيديو
-          التعريفي.
+          تعرف على قصة الأكاديمية ورحلتها نحو التميّز، واستمع لآراء المتدربين والشركاء حول تجربتهم معنا في هذا الفيديو التعريفي.
         </p>
         <div class="d-flex gap-4 mt-4">
           <div>
@@ -210,8 +204,7 @@
       </div>
       <div class="col-lg-7">
         <div class="video-wrapper" (click)="openVideoModal()">
-          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&q=80" alt="فيديو تعريفي"
-            width="1200" height="380" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&q=80" alt="فيديو تعريفي" width="1200" height="380" loading="lazy">
           <button class="play-btn" type="button" aria-label="تشغيل الفيديو"><i class="fas fa-play"></i></button>
         </div>
       </div>
@@ -238,8 +231,7 @@
               </div>
               <div class="col-md-6">
                 <label class="form-label" for="homeContactEmail">البريد الإلكتروني</label>
-                <input id="homeContactEmail" type="email" class="form-control-custom" placeholder="example@email.com"
-                  required>
+                <input id="homeContactEmail" type="email" class="form-control-custom" placeholder="example@email.com" required>
               </div>
               <div class="col-md-6">
                 <label class="form-label" for="homeContactPhone">رقم الجوال</label>
@@ -258,8 +250,7 @@
               </div>
               <div class="col-12">
                 <label class="form-label" for="homeContactMsg">رسالتك</label>
-                <textarea id="homeContactMsg" class="form-control-custom" rows="4"
-                  placeholder="اكتب تفاصيل استفسارك هنا..."></textarea>
+                <textarea id="homeContactMsg" class="form-control-custom" rows="4" placeholder="اكتب تفاصيل استفسارك هنا..."></textarea>
               </div>
               <div class="col-12">
                 <button type="submit" class="btn btn-primary-custom btn-lg w-100 mt-2">
@@ -309,12 +300,12 @@
 
 <!-- Video Modal -->
 @if (isVideoModalOpen()) {
-<div class="modal-backdrop-custom" (click)="closeVideoModal()">
-  <div class="modal-dialog-custom" (click)="$event.stopPropagation()">
-    <button class="modal-close-btn" (click)="closeVideoModal()" aria-label="إغلاق"><i class="fas fa-times"></i></button>
-    <div class="ratio ratio-16x9">
-      <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" title="فيديو تعريفي" allowfullscreen></iframe>
+  <div class="modal-backdrop-custom" (click)="closeVideoModal()">
+    <div class="modal-dialog-custom" (click)="$event.stopPropagation()">
+      <button class="modal-close-btn" (click)="closeVideoModal()" aria-label="إغلاق"><i class="fas fa-times"></i></button>
+      <div class="ratio ratio-16x9">
+        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" title="فيديو تعريفي" allowfullscreen></iframe>
+      </div>
     </div>
   </div>
-</div>
 }
