@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Shared Component & UI Utilities + Bootstrap Brand Palette Overrides
+   Shared Component & UI Utilities + Strict Brand Primary Palette Enforcement
    ========================================================================== */
 
 /* Glassmorphic Navbar / Header effect */
@@ -21,12 +21,81 @@
 }
 
 /* --------------------------------------------------------------------------
-   BRAND PRIMARY BUTTON OVERRIDES (Replaces standard Bootstrap defaults)
+   STRICT BRAND PRIMARY UTILITIES (Overrides all Bootstrap defaults)
+   -------------------------------------------------------------------------- */
+
+.text-primary,
+.text-primary-custom {
+  color: #206387 !important;
+}
+
+.text-primary-dark {
+  color: #123a52 !important;
+}
+
+.text-accent {
+  color: #2EA2CE !important;
+}
+
+.bg-primary,
+.bg-primary-custom {
+  background-color: #206387 !important;
+  color: #ffffff !important;
+}
+
+.bg-primary-dark {
+  background-color: #123a52 !important;
+  color: #ffffff !important;
+}
+
+.bg-primary-subtle {
+  background-color: rgba(32, 99, 135, 0.1) !important;
+  color: #206387 !important;
+}
+
+.bg-accent-subtle {
+  background-color: rgba(46, 162, 206, 0.12) !important;
+  color: #1e7ba0 !important;
+}
+
+.border-primary {
+  border-color: #206387 !important;
+}
+
+/* Price Elements Across Cards */
+.cc-price,
+.price-tag,
+.price-value {
+  color: #206387 !important;
+}
+
+/* Avatar Circles Across Components */
+.avatar-circle,
+.avatar-circle-sm,
+.create-post .avatar {
+  background-color: #206387 !important;
+  background: linear-gradient(135deg, #206387 0%, #2EA2CE 100%) !important;
+  color: #ffffff !important;
+}
+
+/* --------------------------------------------------------------------------
+   BUTTON BRAND OVERRIDES
    -------------------------------------------------------------------------- */
 
 .btn-primary,
 .btn-primary-custom {
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%) !important;
+  --bs-btn-color: #ffffff !important;
+  --bs-btn-bg: #206387 !important;
+  --bs-btn-border-color: #206387 !important;
+  --bs-btn-hover-color: #ffffff !important;
+  --bs-btn-hover-bg: #123a52 !important;
+  --bs-btn-hover-border-color: #123a52 !important;
+  --bs-btn-focus-shadow-rgb: 32, 99, 135 !important;
+  --bs-btn-active-color: #ffffff !important;
+  --bs-btn-active-bg: #123a52 !important;
+  --bs-btn-active-border-color: #123a52 !important;
+
+  background: linear-gradient(135deg, #206387 0%, #2EA2CE 100%) !important;
   border: none !important;
   color: #ffffff !important;
   font-weight: 700;
@@ -36,7 +105,7 @@
   transition: all var(--transition-fast);
 
   &:hover, &:focus, &:active {
-    background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%) !important;
+    background: linear-gradient(135deg, #123a52 0%, #206387 100%) !important;
     color: #ffffff !important;
     transform: translateY(-2px);
     box-shadow: 0 8px 25px rgba(32, 99, 135, 0.35);
@@ -51,8 +120,18 @@
 
 .btn-outline-primary,
 .btn-outline-custom {
-  color: var(--color-primary) !important;
-  border: 1.5px solid var(--color-primary) !important;
+  --bs-btn-color: #206387 !important;
+  --bs-btn-border-color: #206387 !important;
+  --bs-btn-hover-color: #ffffff !important;
+  --bs-btn-hover-bg: #206387 !important;
+  --bs-btn-hover-border-color: #206387 !important;
+  --bs-btn-focus-shadow-rgb: 32, 99, 135 !important;
+  --bs-btn-active-color: #ffffff !important;
+  --bs-btn-active-bg: #206387 !important;
+  --bs-btn-active-border-color: #206387 !important;
+
+  color: #206387 !important;
+  border: 1.5px solid #206387 !important;
   background: transparent !important;
   font-weight: 700;
   padding: 8px 22px;
@@ -60,16 +139,16 @@
   transition: all var(--transition-fast);
 
   &:hover, &:focus, &:active {
-    background: var(--color-primary) !important;
+    background-color: #206387 !important;
     color: #ffffff !important;
-    border-color: var(--color-primary) !important;
+    border-color: #206387 !important;
     transform: translateY(-2px);
     box-shadow: 0 6px 18px rgba(32, 99, 135, 0.25);
   }
 }
 
 .btn-outline-secondary {
-  color: var(--color-primary-dark) !important;
+  color: #123a52 !important;
   border: 1.5px solid var(--color-border) !important;
   background: #ffffff !important;
   font-weight: 600;
@@ -78,51 +157,20 @@
   transition: all var(--transition-fast);
 
   &:hover, &:focus, &:active {
-    background: var(--color-primary-dark) !important;
+    background-color: #123a52 !important;
     color: #ffffff !important;
-    border-color: var(--color-primary-dark) !important;
+    border-color: #123a52 !important;
     transform: translateY(-2px);
   }
 }
 
-/* --------------------------------------------------------------------------
-   BRAND COLOR UTILITY OVERRIDES
-   -------------------------------------------------------------------------- */
+/* Links */
+a {
+  color: #206387;
 
-.text-primary {
-  color: var(--color-primary) !important;
-}
-
-.text-primary-dark {
-  color: var(--color-primary-dark) !important;
-}
-
-.text-accent {
-  color: var(--color-accent) !important;
-}
-
-.bg-primary {
-  background-color: var(--color-primary) !important;
-  color: #ffffff !important;
-}
-
-.bg-primary-dark {
-  background-color: var(--color-primary-dark) !important;
-  color: #ffffff !important;
-}
-
-.bg-primary-subtle {
-  background-color: rgba(32, 99, 135, 0.1) !important;
-  color: var(--color-primary) !important;
-}
-
-.bg-accent-subtle {
-  background-color: rgba(46, 162, 206, 0.12) !important;
-  color: var(--color-accent-dark) !important;
-}
-
-.border-primary {
-  border-color: var(--color-primary) !important;
+  &:hover {
+    color: #2EA2CE;
+  }
 }
 
 /* Custom Badges */
@@ -137,17 +185,12 @@
 
   &--primary {
     background: rgba(32, 99, 135, 0.1);
-    color: var(--color-primary);
+    color: #206387;
   }
 
   &--accent {
     background: rgba(46, 162, 206, 0.12);
-    color: var(--color-accent-dark);
-  }
-
-  &--success {
-    background: rgba(16, 185, 129, 0.12);
-    color: var(--color-success);
+    color: #1e7ba0;
   }
 }
 
@@ -168,7 +211,7 @@
 .brand-logo-box {
   width: 52px;
   height: 52px;
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  background: linear-gradient(135deg, #206387 0%, #2EA2CE 100%);
   border-radius: var(--radius-md);
   display: flex;
   align-items: center;
