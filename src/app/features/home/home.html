@@ -83,22 +83,39 @@
 </section>
 
 <!-- Stats Section -->
-<section class="stats-section section-pad text-center">
+<section class="stats-section" id="stats">
   <div class="container">
-    <div class="row g-4">
-      @for (stat of stats; track stat.label) {
-        <div class="col-lg-3 col-6">
-          <div class="stat-box">
-            <div class="stat-icon">
-              <i [class]="stat.icon"></i>
+    <div class="row align-items-center">
+      <div class="col-lg-3 col-md-6">
+        <div class="stat-card">
+          <span class="num">+15</span>
+          <div class="label">جائزة تكريم محلية ودولية</div>
+        </div>
+      </div>
+      <div class="col-lg-1 d-none d-lg-block"><div class="stat-divider"></div></div>
+      <div class="col-lg-3 col-md-6">
+        <div class="stat-card">
+          <span class="num">+12,000</span>
+          <div class="label">متدرب ومتدربة</div>
+        </div>
+      </div>
+      <div class="col-lg-1 d-none d-lg-block"><div class="stat-divider"></div></div>
+      <div class="col-lg-4 col-md-12">
+        <div class="row">
+          <div class="col-6">
+            <div class="stat-card">
+              <span class="num">+50</span>
+              <div class="label">برنامج تدريبي</div>
             </div>
-            <div class="stat-number">
-              {{ stat.number }}<span class="accent">+</span>
+          </div>
+          <div class="col-6">
+            <div class="stat-card">
+              <span class="num">+85</span>
+              <div class="label">شريك نجاح</div>
             </div>
-            <div class="stat-text">{{ stat.label }}</div>
           </div>
         </div>
-      }
+      </div>
     </div>
   </div>
 </section>
