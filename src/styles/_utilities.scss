@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Shared Component & UI Utilities
+   Shared Component & UI Utilities + Bootstrap Brand Palette Overrides
    ========================================================================== */
 
 /* Glassmorphic Navbar / Header effect */
@@ -20,7 +20,112 @@
   }
 }
 
-/* Custom Pills and Badges */
+/* --------------------------------------------------------------------------
+   BRAND PRIMARY BUTTON OVERRIDES (Replaces standard Bootstrap defaults)
+   -------------------------------------------------------------------------- */
+
+.btn-primary,
+.btn-primary-custom {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%) !important;
+  border: none !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  padding: 10px 24px;
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 15px rgba(32, 99, 135, 0.25);
+  transition: all var(--transition-fast);
+
+  &:hover, &:focus, &:active {
+    background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%) !important;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(32, 99, 135, 0.35);
+  }
+
+  &:disabled {
+    opacity: 0.65;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
+
+.btn-outline-primary,
+.btn-outline-custom {
+  color: var(--color-primary) !important;
+  border: 1.5px solid var(--color-primary) !important;
+  background: transparent !important;
+  font-weight: 700;
+  padding: 8px 22px;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+
+  &:hover, &:focus, &:active {
+    background: var(--color-primary) !important;
+    color: #ffffff !important;
+    border-color: var(--color-primary) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(32, 99, 135, 0.25);
+  }
+}
+
+.btn-outline-secondary {
+  color: var(--color-primary-dark) !important;
+  border: 1.5px solid var(--color-border) !important;
+  background: #ffffff !important;
+  font-weight: 600;
+  padding: 8px 20px;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+
+  &:hover, &:focus, &:active {
+    background: var(--color-primary-dark) !important;
+    color: #ffffff !important;
+    border-color: var(--color-primary-dark) !important;
+    transform: translateY(-2px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   BRAND COLOR UTILITY OVERRIDES
+   -------------------------------------------------------------------------- */
+
+.text-primary {
+  color: var(--color-primary) !important;
+}
+
+.text-primary-dark {
+  color: var(--color-primary-dark) !important;
+}
+
+.text-accent {
+  color: var(--color-accent) !important;
+}
+
+.bg-primary {
+  background-color: var(--color-primary) !important;
+  color: #ffffff !important;
+}
+
+.bg-primary-dark {
+  background-color: var(--color-primary-dark) !important;
+  color: #ffffff !important;
+}
+
+.bg-primary-subtle {
+  background-color: rgba(32, 99, 135, 0.1) !important;
+  color: var(--color-primary) !important;
+}
+
+.bg-accent-subtle {
+  background-color: rgba(46, 162, 206, 0.12) !important;
+  color: var(--color-accent-dark) !important;
+}
+
+.border-primary {
+  border-color: var(--color-primary) !important;
+}
+
+/* Custom Badges */
 .badge-custom {
   display: inline-flex;
   align-items: center;
@@ -63,7 +168,7 @@
 .brand-logo-box {
   width: 52px;
   height: 52px;
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
   border-radius: var(--radius-md);
   display: flex;
   align-items: center;
