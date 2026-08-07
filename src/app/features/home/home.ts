@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, AfterViewInit, inject, signal, ElementRef } from '@angular/core';
 import { Title, Meta } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 
@@ -20,9 +20,10 @@ export interface PartnerItem {
   templateUrl: './home.html',
   styleUrl: './home.scss'
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent implements OnInit, AfterViewInit {
   private titleService = inject(Title);
   private metaService = inject(Meta);
+  private elRef = inject(ElementRef);
 
   readonly isVideoModalOpen = signal(false);
 
@@ -86,6 +87,51 @@ export class HomeComponent implements OnInit {
       name: 'description',
       content: 'أكاديمية الأصالة رائدة في تقديم برامج التدريب المهني واللغة العربية والتطوير المؤسسي، ونحتفي بثقة أكثر من 12,000 متدرب.'
     });
+  }
+
+  ngAfterViewInit(): void {
+    this.initCounterObserver();
+  }
+
+  private initCounterObserver(): void {
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return;
+
+    const counterElements = this.elRef.nativeElement.querySelectorAll('[data-count]') as NodeListOf<HTMLElement>;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const targetEl = entry.target as HTMLElement;
+        if (entry.isIntersecting && !targetEl.dataset['animated']) {
+          targetEl.dataset['animated'] = 'true';
+          const targetValue = parseInt(targetEl.getAttribute('data-count') || '0', 10);
+          this.animateCount(targetEl, targetValue);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    counterElements.forEach(el => observer.observe(el));
+  }
+
+  private animateCount(el: HTMLElement, target: number): void {
+    const duration = 2200;
+    const startTime = performance.now();
+
+    const update = (now: number) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const easeOut = 1 - Math.pow(1 - progress, 3);
+      const current = Math.floor(easeOut * target);
+
+      el.textContent = current.toLocaleString('en-US');
+
+      if (progress < 1) {
+        requestAnimationFrame(update);
+      } else {
+        el.textContent = target.toLocaleString('en-US');
+      }
+    };
+
+    requestAnimationFrame(update);
   }
 
   openVideoModal(): void {
