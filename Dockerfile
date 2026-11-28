@@ -1,4 +1,3 @@
-# Stage 1: Build Angular
 FROM node:22-alpine AS build
 
 WORKDIR /app
@@ -11,12 +10,14 @@ COPY . .
 
 RUN npm run build -- --configuration production --base-href /
 
-# Stage 2: Serve Angular using Nginx
 FROM nginx:alpine AS runtime
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 COPY --from=build /app/dist/Asala-Academy/browser/ /usr/share/nginx/html/
+
+# Validate Nginx configuration during build
+RUN nginx -t
 
 EXPOSE 80
 
